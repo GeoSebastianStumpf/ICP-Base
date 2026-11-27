@@ -1,4 +1,4 @@
-% GENERATED from Results_Module.mlapp on 2026-10-28 16:53 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
+% GENERATED from Results_Module.mlapp on 2026-11-27 13:58 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
 classdef Results_Module_readable < matlab.apps.AppBase
 
     % Properties that correspond to app components
@@ -2349,9 +2349,15 @@ end
         function oxide_terms = recompute_oxide_terms(app, bracket_index, cal_index, spot_index)
 
             oxides             = app.base.project.session.oxides;
-            element_names      = oxides.element_names;
-            preferred_isotopes = oxides.preferred_isotopes;
-            conversion_factors = oxides.conversion_factor_values;
+            if isfield(oxides, 'include_in_total')
+                in_total = oxides.include_in_total == "Yes";
+            else
+                % quantified before the oxide editor: every element was in the total
+                in_total = true(size(oxides.element_names));
+            end
+            element_names      = oxides.element_names(in_total);
+            preferred_isotopes = oxides.preferred_isotopes(in_total);
+            conversion_factors = oxides.conversion_factor_values(in_total);
 
             sensitivities            = app.base.project.session.spot.sensitivities{bracket_index, cal_index};
             sensitivity_columns      = sensitivities.Properties.VariableNames;
@@ -2667,9 +2673,15 @@ end
 
             spot_data          = app.base.project.session.spot;
             oxides             = app.base.project.session.oxides;
-            element_names      = oxides.element_names;
-            preferred_isotopes = oxides.preferred_isotopes;
-            conversion_factors = oxides.conversion_factor_values;
+            if isfield(oxides, 'include_in_total')
+                in_total = oxides.include_in_total == "Yes";
+            else
+                % quantified before the oxide editor: every element was in the total
+                in_total = true(size(oxides.element_names));
+            end
+            element_names      = oxides.element_names(in_total);
+            preferred_isotopes = oxides.preferred_isotopes(in_total);
+            conversion_factors = oxides.conversion_factor_values(in_total);
 
             sensitivities       = spot_data.sensitivities{bracket_index, cal_index};
             sensitivity_columns = sensitivities.Properties.VariableNames;

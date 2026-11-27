@@ -1,59 +1,111 @@
-% GENERATED from Quantification_Module.mlapp on 2026-10-28 16:53 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
+% GENERATED from Quantification_Module.mlapp on 2026-11-27 13:58 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
 classdef Quantification_Module_readable < matlab.apps.AppBase
 
     % Properties that correspond to app components
     properties (Access = public)
-        UIFigure                       matlab.ui.Figure
-        BaseMenu                       matlab.ui.container.Menu
-        ExitMenu                       matlab.ui.container.Menu
-        SettingsMenu                   matlab.ui.container.Menu
-        ChangeTotalOxidesFolderMenu    matlab.ui.container.Menu
-        ShowOxidesthatwillbeusedMenu   matlab.ui.container.Menu
-        PropagateuncertaintiesMenu     matlab.ui.container.Menu
+        UIFigure                        matlab.ui.Figure
+        BaseMenu                        matlab.ui.container.Menu
+        ExitMenu                        matlab.ui.container.Menu
+        SettingsMenu                    matlab.ui.container.Menu
+        ChangeTotalOxidesFolderMenu     matlab.ui.container.Menu
+        ShowOxidesthatwillbeusedMenu    matlab.ui.container.Menu
+        PropagateuncertaintiesMenu      matlab.ui.container.Menu
         EnableinternalstandarduncertaintyMenu  matlab.ui.container.Menu
-        GridLayout2                    matlab.ui.container.GridLayout
-        ProgressPanel                  matlab.ui.container.Panel
-        GridLayout3                    matlab.ui.container.GridLayout
-        ResultsButton                  matlab.ui.control.Button
-        QuantificationButton           matlab.ui.control.Button
-        DriftButton                    matlab.ui.control.Button
-        ClassificationButton           matlab.ui.control.Button
-        ImportButton                   matlab.ui.control.Button
-        IntervalButton                 matlab.ui.control.Button
-        TabGroup                       matlab.ui.container.TabGroup
-        InternalStandardizationTab     matlab.ui.container.Tab
-        ImportTableButton              matlab.ui.control.Button
-        ExportTableButton_2            matlab.ui.control.Button
-        ProceedtoResultsModuleButton   matlab.ui.control.Button
-        CalibratorDropDown             matlab.ui.control.DropDown
-        CalibratorDropDownLabel        matlab.ui.control.Label
-        BracketidDropDown              matlab.ui.control.DropDown
-        BracketidDropDownLabel         matlab.ui.control.Label
-        HostInclusionDropDown          matlab.ui.control.DropDown
-        InclusionTable                 matlab.ui.control.Table
-        MatrixTable                    matlab.ui.control.Table
-        fromCALListBox                 matlab.ui.control.ListBox
-        AnalyteListBox                 matlab.ui.control.ListBox
-        Panel                          matlab.ui.container.Panel
-        GridLayout                     matlab.ui.container.GridLayout
-        SpotnamecontainsEditField      matlab.ui.control.EditField
-        ContainsLabel                  matlab.ui.control.Label
-        ChooseButton                   matlab.ui.control.Button
-        StringCompareDropDown          matlab.ui.control.DropDown
-        StringCompareInputEditField    matlab.ui.control.NumericEditField
-        ApplyButton                    matlab.ui.control.Button
-        ResetButton                    matlab.ui.control.Button
-        ApplytoallCalibratorsButton    matlab.ui.control.Button
-        MatrixSensitivityFactorMSFTab  matlab.ui.container.Tab
-        ExportTableButton              matlab.ui.control.Button
-        ComparetoDropDown              matlab.ui.control.DropDown
-        ComparetoDropDownLabel         matlab.ui.control.Label
-        SensitivitybasedonDropDown     matlab.ui.control.DropDown
+        TotalOxidesPanel                matlab.ui.container.Panel
+        FeOFeOFe2O3Label                matlab.ui.control.Label
+        FeRatioEditField                matlab.ui.control.NumericEditField
+        TotalOxideLabel                 matlab.ui.control.Label
+        TotalOxideUncertaintyEditField  matlab.ui.control.NumericEditField
+        Label_3                         matlab.ui.control.Label
+        TotalOxideEditField             matlab.ui.control.NumericEditField
+        ISPanel                         matlab.ui.container.Panel
+        ggLabel_4                       matlab.ui.control.Label
+        ISUncertaintyEditField          matlab.ui.control.NumericEditField
+        Label_2                         matlab.ui.control.Label
+        AnalyteISDropDown               matlab.ui.control.DropDown
+        AnalyteISDropDownLabel          matlab.ui.control.Label
+        SourceISDropDown                matlab.ui.control.DropDown
+        SourceISDropDownLabel           matlab.ui.control.Label
+        ggLabel_3                       matlab.ui.control.Label
+        ISValueEditField                matlab.ui.control.NumericEditField
+        XPanel                          matlab.ui.container.Panel
+        xDropDownLabel                  matlab.ui.control.Label
+        xUncertaintyEditField           matlab.ui.control.NumericEditField
+        EditField_4Label_2              matlab.ui.control.Label
+        xValueEditField                 matlab.ui.control.NumericEditField
+        RatioPanel                      matlab.ui.container.Panel
+        bLabel                          matlab.ui.control.Label
+        aLabel                          matlab.ui.control.Label
+        RatioabDropDownLabel_2          matlab.ui.control.Label
+        RatiobDropDown                  matlab.ui.control.DropDown
+        RatioUncertaintyEditField       matlab.ui.control.NumericEditField
+        EditField_4Label                matlab.ui.control.Label
+        RatioaDropDown                  matlab.ui.control.DropDown
+        RatioabDropDownLabel            matlab.ui.control.Label
+        RatiooftwoelementmassfractionsintheinclusionLabel  matlab.ui.control.Label
+        RatioValueEditField             matlab.ui.control.NumericEditField
+        TwoISPanel                      matlab.ui.container.Panel
+        ggLabel                         matlab.ui.control.Label
+        TwoISUncertaintyEditField       matlab.ui.control.NumericEditField
+        Label                           matlab.ui.control.Label
+        AnalyteIS2DropDown              matlab.ui.control.DropDown
+        AnalyteIS2DropDownLabel         matlab.ui.control.Label
+        SourceIS2DropDown               matlab.ui.control.DropDown
+        SourceIS2Label                  matlab.ui.control.Label
+        ggLabel_2                       matlab.ui.control.Label
+        TwoISValueEditField             matlab.ui.control.NumericEditField
+        GridLayout2                     matlab.ui.container.GridLayout
+        ProgressPanel                   matlab.ui.container.Panel
+        GridLayout3                     matlab.ui.container.GridLayout
+        ResultsButton                   matlab.ui.control.Button
+        QuantificationButton            matlab.ui.control.Button
+        DriftButton                     matlab.ui.control.Button
+        ClassificationButton            matlab.ui.control.Button
+        ImportButton                    matlab.ui.control.Button
+        IntervalButton                  matlab.ui.control.Button
+        TabGroup                        matlab.ui.container.TabGroup
+        InternalStandardizationTab      matlab.ui.container.Tab
+        TabGroup2                       matlab.ui.container.TabGroup
+        MatrixTab                       matlab.ui.container.Tab
+        MatrixTable                     matlab.ui.control.Table
+        fromCALListBox                  matlab.ui.control.ListBox
+        AnalyteListBox                  matlab.ui.control.ListBox
+        InclusionTab                    matlab.ui.container.Tab
+        InternalStandardPanel           matlab.ui.container.Panel
+        ApplytoselectedspotsButton      matlab.ui.control.Button
+        TypeDropDown                    matlab.ui.control.DropDown
+        TypeDropDownLabel               matlab.ui.control.Label
+        UnmixingPanel                   matlab.ui.container.Panel
+        HostfromspotDropDown            matlab.ui.control.DropDown
+        HostfromspotDropDownLabel       matlab.ui.control.Label
+        xfromDropDown                   matlab.ui.control.DropDown
+        xfromDropDownLabel              matlab.ui.control.Label
+        InclusionTable                  matlab.ui.control.Table
+        ProceedtoResultsModuleButton    matlab.ui.control.Button
+        CalibratorDropDown              matlab.ui.control.DropDown
+        CalibratorDropDownLabel         matlab.ui.control.Label
+        BracketidDropDown               matlab.ui.control.DropDown
+        BracketidDropDownLabel          matlab.ui.control.Label
+        Panel                           matlab.ui.container.Panel
+        GridLayout                      matlab.ui.container.GridLayout
+        SpotnamecontainsEditField       matlab.ui.control.EditField
+        ContainsLabel                   matlab.ui.control.Label
+        ChooseButton                    matlab.ui.control.Button
+        StringCompareDropDown           matlab.ui.control.DropDown
+        StringCompareInputEditField     matlab.ui.control.NumericEditField
+        ApplyButton                     matlab.ui.control.Button
+        ResetButton                     matlab.ui.control.Button
+        ApplytoallCalibratorsButton     matlab.ui.control.Button
+        MatrixSensitivityFactorMSFTab   matlab.ui.container.Tab
+        ExportTableButton               matlab.ui.control.Button
+        ComparetoDropDown               matlab.ui.control.DropDown
+        ComparetoDropDownLabel          matlab.ui.control.Label
+        SensitivitybasedonDropDown      matlab.ui.control.DropDown
         SensitivitybasedonDropDownLabel  matlab.ui.control.Label
-        ShowLegendCheckBox             matlab.ui.control.CheckBox
-        DenominatorListBox             matlab.ui.control.ListBox
-        RatioListBox                   matlab.ui.control.ListBox
-        MSFAxes                        matlab.ui.control.UIAxes
+        ShowLegendCheckBox              matlab.ui.control.CheckBox
+        DenominatorListBox              matlab.ui.control.ListBox
+        RatioListBox                    matlab.ui.control.ListBox
+        MSFAxes                         matlab.ui.control.UIAxes
     end
 
 
@@ -105,6 +157,9 @@ end
         two_IS_rows
         MSF_ratios
 
+        matrix_table_grey   
+        matrix_table_orange   
+
         %%%%%%%%%%
 
 
@@ -150,59 +205,120 @@ end
 
         function update_matrix_table(app)
             nonCALIndices = app.base.project.session.spot.type ~= "CAL";
-            spotnames     = app.base.project.session.spot.name(nonCALIndices);
             spotNumbers   = find(nonCALIndices);
 
             b = app.BracketidDropDown.Value;
             c = app.selected_CAL;
 
-            internal_std   = app.base.project.session.spot.internal_standard{b, c}(nonCALIndices);
-            mass_fraction  = app.base.project.session.spot.internal_standard_mass_fraction{b, c}(nonCALIndices);
-            oxide_fraction = app.base.project.session.spot.internal_standard_oxide_wt{b, c}(nonCALIndices);
-            fe_ratio       = app.base.project.session.spot.Fe_ratio_for_total_oxide{b, c}(nonCALIndices);
+            % only spots with sensitivities for this calibrator are shown
+            sens_data   = table2array(app.base.project.session.spot.sensitivities{b, c}(spotNumbers, :));
+            spotNumbers = spotNumbers(sum(sens_data, 2) ~= 0);
+            n           = numel(spotNumbers);
 
-            oxide_cell = num2cell(oxide_fraction); oxide_cell(isnan(oxide_fraction)) = {[]};
-            fe_cell    = num2cell(fe_ratio);       fe_cell(isnan(fe_ratio))          = {[]};
+            spotnames      = app.base.project.session.spot.name(spotNumbers);
+            internal_std   = app.base.project.session.spot.internal_standard{b, c}(spotNumbers);
+            mass_fraction  = app.base.project.session.spot.internal_standard_mass_fraction{b, c}(spotNumbers);
+            oxide_fraction = app.base.project.session.spot.internal_standard_oxide_wt{b, c}(spotNumbers);
+            fe_ratio       = app.base.project.session.spot.Fe_ratio_for_total_oxide{b, c}(spotNumbers);
 
             show_unc = strcmp(app.EnableinternalstandarduncertaintyMenu.Checked, 'on') && ...
                 isfield(app.base.project.session.spot, 'internal_standard_mass_fraction_uncertainty');
-
             if show_unc
-                mf_unc = app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{b, c}(nonCALIndices);
-                ox_unc = app.base.project.session.spot.internal_standard_oxide_wt_uncertainty{b, c}(nonCALIndices);
-                mf_unc_cell = num2cell(mf_unc); mf_unc_cell(isnan(mf_unc)) = {[]};
-                ox_unc_cell = num2cell(ox_unc); ox_unc_cell(isnan(ox_unc)) = {[]};
-
-                data     = [num2cell(spotNumbers), cellstr(spotnames), cellstr(internal_std), ...
-                    mass_fraction, mf_unc_cell, oxide_cell, ox_unc_cell, fe_cell];
-                colNames = {'#', 'Spotname', 'Analyte', '[µg/g]', '± 1σ [µg/g]', ...
-                    '% Total Oxides', '± 1σ [%]', 'FeO/(FeO + Fe2O3)'};
-                editable = [false false false true true true true true];
+                mf_unc = app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{b, c}(spotNumbers);
+                ox_unc = app.base.project.session.spot.internal_standard_oxide_wt_uncertainty{b, c}(spotNumbers);
             else
-                data     = [num2cell(spotNumbers), cellstr(spotnames), cellstr(internal_std), ...
-                    mass_fraction, oxide_cell, fe_cell];
-                colNames = {'#', 'Spotname', 'Analyte', '[µg/g]', '% Total Oxides', 'FeO/(FeO + Fe2O3)'};
-                editable = [false false false true true true];
+                mf_unc = NaN(n, 1);
+                ox_unc = NaN(n, 1);
             end
 
-            T = cell2table(data, 'VariableNames', colNames);
+            % empty cells instead of NaN
+            oxide_cell  = num2cell(oxide_fraction); oxide_cell(isnan(oxide_fraction)) = {[]};
+            fe_cell     = num2cell(fe_ratio);       fe_cell(isnan(fe_ratio))          = {[]};
+            mf_unc_cell = num2cell(mf_unc);         mf_unc_cell(isnan(mf_unc))        = {[]};
+            ox_unc_cell = num2cell(ox_unc);         ox_unc_cell(isnan(ox_unc))        = {[]};
 
-            sens_data = table2array(app.base.project.session.spot.sensitivities{b, c}(nonCALIndices, :));
-            zero_rows = sum(sens_data, 2) == 0;
-            T(zero_rows, :) = [];
+            % what each row uses
+            uses_total_oxides = internal_std == "Total Oxides";
+            uses_element      = internal_std ~= "" & ~uses_total_oxides;
+            value_from_other_calibrator = cellfun(@(v) ~isempty(v) && startsWith(string(v), "from"), mass_fraction);
 
-            app.MatrixTable.Data       = T;
-            app.MatrixTable.ColumnName = colNames;
+            data = [num2cell(spotNumbers), cellstr(spotnames), cellstr(internal_std), ...
+                mass_fraction, mf_unc_cell, oxide_cell, ox_unc_cell, fe_cell];
+            colNames = {'#', 'Spotname', 'Internal standard', '[µg/g]', '± 1σ [µg/g]', ...
+                '% Total Oxides', '± 1σ [%]', 'FeO/(FeO + Fe2O3)'};
+            editable = [false false false true true true true true];
 
-            s_center = uistyle('HorizontalAlignment', 'center');
-            addStyle(app.MatrixTable, s_center);
+            % orange: input missing, the spot will be skipped.
+            % Same checks as in calculate_matrix_mass_fractions (l. 686 to 700): change both together.
+            orange = false(n, 8);
+            orange(:, 3) = internal_std == "";
+            orange(:, 4) = uses_element & cellfun(@isempty, mass_fraction);
+            orange(:, 6) = uses_total_oxides & isnan(oxide_fraction);
+            orange(:, 8) = uses_total_oxides & isnan(fe_ratio);
 
+            % grey: the column does not apply to this row; input there is ignored
+            grey = false(n, 8);
+            grey(:, 4) = ~uses_element;
+            grey(:, 5) = ~uses_element | value_from_other_calibrator;   % a value from another calibrator brings its own ±
+            grey(:, 6) = ~uses_total_oxides;
+            grey(:, 7) = ~uses_total_oxides;
+            grey(:, 8) = ~uses_total_oxides;
+
+            % show only the columns that are in use
+            keep = true(1, 8);
+            keep([4 5])   = any(uses_element);
+            keep([6 7 8]) = any(uses_total_oxides);
+            if ~show_unc
+                keep([5 7]) = false;
+            end
+
+            data     = data(:, keep);
+            colNames = colNames(keep);
+            editable = editable(keep);
+            orange   = orange(:, keep);
+            grey     = grey(:, keep);
+
+            % if the visible columns changed, an old selection could point to a column that is gone
+            old_colNames = cellstr(app.MatrixTable.ColumnName);
+            if ~isequal(old_colNames(:), colNames(:))
+                app.MatrixTable.Selection = [];
+            end
+
+            app.MatrixTable.Data           = cell2table(data, 'VariableNames', colNames);
+            app.MatrixTable.ColumnName     = colNames;
             app.MatrixTable.ColumnEditable = editable;
 
-            editableCols = colNames(logical(editable));
+            % Styles. The centring is added once and stays. The colours are only redrawn when they changed,
+            % so clicking the table (which rebuilds it) does not make the cells flicker.
+            % One addStyle per colour, never per cell (600 rows: 0.3 s instead of 34 s).
+            if isempty(app.MatrixTable.StyleConfigurations)
+                addStyle(app.MatrixTable, uistyle('HorizontalAlignment', 'center'))
+            end
+
+            colours_changed = ~isequal(orange, app.matrix_table_orange) || ~isequal(grey, app.matrix_table_grey);
+            if colours_changed
+                n_old_styles = height(app.MatrixTable.StyleConfigurations);
+
+                % add the new colours first, then remove the old ones, so the table never shows no colour
+                if any(orange(:))
+                    [rows, cols] = find(orange);
+                    addStyle(app.MatrixTable, uistyle('BackgroundColor', [1 0.85 0.66]), 'cell', [rows cols]);
+                end
+                if any(grey(:))
+                    [rows, cols] = find(grey);
+                    addStyle(app.MatrixTable, uistyle('BackgroundColor', [0.9 0.9 0.9]), 'cell', [rows cols]);
+                end
+                if n_old_styles > 1
+                    removeStyle(app.MatrixTable, 2:n_old_styles)   % style 1 is the centring
+                end
+            end
+
+            app.matrix_table_orange = orange;
+            app.matrix_table_grey   = grey;
+
+            editableCols = colNames(editable);
             app.StringCompareDropDown.Items     = editableCols;
             app.StringCompareDropDown.ItemsData = editableCols;
-
         end
 
         function update_inclusion_table(app)
@@ -362,6 +478,7 @@ end
             addStyle(app.InclusionTable, center_aligned_style);
         end
 
+
         %%%%%%%%%%%%%%%% Mass Fraction Calculation %%%%%%%%%%%%%%%%%%%%%
 
         % these are basically the same functions twice every time, once
@@ -377,8 +494,9 @@ end
 
             app.sensitivity_relative_to_internal_standard = cell(size(sensitivities,1), size(sensitivities,2));
 
-            element_names      = app.base.project.session.oxides.element_names;
-            preferred_isotopes = app.base.project.session.oxides.preferred_isotopes;
+            in_total           = app.base.project.session.oxides.include_in_total == "Yes";
+            element_names      = app.base.project.session.oxides.element_names(in_total);
+            preferred_isotopes = app.base.project.session.oxides.preferred_isotopes(in_total);
 
             for cal_idx = 1:size(sensitivities,2)
                 for bracket_idx = 1:size(sensitivities,1)
@@ -464,8 +582,9 @@ end
 
                 app.sensitivity_relative_to_internal_standard_inclusion = cell(size(sensitivities,1), size(sensitivities,2));
 
-                element_names      = app.base.project.session.oxides.element_names;
-                preferred_isotopes = app.base.project.session.oxides.preferred_isotopes;
+                in_total           = app.base.project.session.oxides.include_in_total == "Yes";
+                element_names      = app.base.project.session.oxides.element_names(in_total);
+                preferred_isotopes = app.base.project.session.oxides.preferred_isotopes(in_total);
 
                 for cal_idx = 1:size(sensitivities,2)
                     for bracket_idx = 1:size(sensitivities,1)
@@ -613,8 +732,10 @@ end
             bkgd_varnames = app.base.project.session.spot.bkgd_corrected_cps.Properties.VariableNames;
             n_bkgd_cols   = width(app.base.project.session.spot.bkgd_corrected_cps);
             n_spots       = length(app.base.project.session.spot.signal_starts);
-            element_names = app.base.project.session.oxides.element_names;
-            pref_isotopes = app.base.project.session.oxides.preferred_isotopes;
+
+            in_total      = app.base.project.session.oxides.include_in_total == "Yes";
+            element_names = app.base.project.session.oxides.element_names(in_total);
+            pref_isotopes = app.base.project.session.oxides.preferred_isotopes(in_total);
 
             is_continuous = isequal(app.base.project.session.config.datatype, 'Continuous');
             if is_continuous
@@ -882,8 +1003,10 @@ end
             n_analytes    = numel(app.base.project.session.spot.analytes);
             incl_varnames = app.base.project.session.spot.bkgd_corrected_cps_incl.Properties.VariableNames;
             mix_varnames  = app.base.project.session.spot.bkgd_corrected_cps_mix.Properties.VariableNames;
-            element_names      = app.base.project.session.oxides.element_names;
-            preferred_isotopes = app.base.project.session.oxides.preferred_isotopes;
+
+              in_total           = app.base.project.session.oxides.include_in_total == "Yes";
+            element_names      = app.base.project.session.oxides.element_names(in_total);
+            preferred_isotopes = app.base.project.session.oxides.preferred_isotopes(in_total);
 
             % first pass
             for cal_idx = 1:size(app.base.project.session.spot.sensitivities, 2)
@@ -1395,38 +1518,6 @@ end
         end
 
         %%%%%%%%%%%%%%%% Total Oxides %%%%%%%%%%%%%%%%%%%%%
-
-        function get_oxides_from_file(app)
-
-            if isfield(app.base.project.session, 'oxides')
-                app.base.project.session = rmfield(app.base.project.session, 'oxides');
-            end
-
-            try
-                oxide_file = dir(fullfile(app.base.project.session.config.total_oxides_path, 'Oxides.csv'));
-                filePath   = fullfile(app.base.project.session.config.total_oxides_path, oxide_file.name);
-                opts       = detectImportOptions(filePath);
-                raw        = readtable(filePath, opts);
-            catch ME
-                DisplayError(ME, 'Error reading oxides from Oxides.csv. Close it if it is open in another program. Make sure the Total Oxide folder was not moved or renamed.')
-                message = {'Error reading oxides from Oxides.csv. Did you rename or move the folder? Close the Oxides.csv if it is open in another program. If you got the base/project/session from someone else, adjust the total oxides folder path.'};
-                uialert(app.UIFigure, message, ' Error');
-                return   
-            end
-
-            element_names      = raw(:, 1);
-            oxide_names        = raw(:, 2);
-            conversion_factors = raw(:, 3);
-            preferred_isotope  = raw(:, 4);
-            considered_major   = raw(:, 5);
-
-            app.base.project.session.oxides.conversion_factor_values   = double(conversion_factors.Variables);
-            app.base.project.session.oxides.oxide_names                = string(oxide_names.Variables);
-            app.base.project.session.oxides.element_names              = string(element_names.Variables);
-            app.base.project.session.oxides.preferred_isotopes         = string(preferred_isotope.Variables);
-            app.base.project.session.oxides.considered_major           = string(considered_major.Variables);
-
-        end
 
         function [intstd_elements_intensity, internal_standard_mass_fraction, intstd_elements_name] = total_oxide_calculation(app, bracket_idx, cal_idx, unk, elements_to_total)
 
@@ -3140,14 +3231,6 @@ end
                 'Message', 'Calculating...', 'Cancelable', 'off', 'Indeterminate','on');
             closer = onCleanup(@() delete(progress(isvalid(progress))));
 
-            % load in the Oxide.xlsx
-            get_oxides_from_file(app)
-            if ~isfield(app.base.project.session, 'oxides')
-                quantification_failed = true;
-                return
-            end
-
-
             %%%%%%%%%% Matrix/Host
 
             calculate_sensitivity_relative_to_the_internal_standard(app)
@@ -3430,28 +3513,17 @@ end
                 app.BracketidDropDown.Value  = uniqueBracketIds(1);
             end
 
-            if isequal(app.base.project.session.config.reductiontype, 'Inclusion')
-                app.HostInclusionDropDown.Items     = ["Host", "Inclusion"];
-                app.HostInclusionDropDown.ItemsData = app.HostInclusionDropDown.Items;
-            elseif isequal(app.base.project.session.config.reductiontype, 'Matrix')
-                app.HostInclusionDropDown.Visible   = 'off';
-                app.HostInclusionDropDown.Enable    = 'off';
-                app.HostInclusionDropDown.Items     = "Host";
-                app.HostInclusionDropDown.ItemsData = app.HostInclusionDropDown.Items;
+            if isequal(app.base.project.session.config.reductiontype, 'Matrix')
+                app.InclusionTab.Parent = [];
             end
 
             if isempty(app.selected_host_inclusion)
-                app.selected_host_inclusion = app.HostInclusionDropDown.ItemsData(1);
+                app.selected_host_inclusion = "Host";   % the Matrix tab is the first tab
             end
 
             if app.selected_host_inclusion == "Inclusion"
-                app.MatrixTable.Visible    = 'off';
-                app.InclusionTable.Visible = 'on';
                 update_inclusion_table(app)
-
             elseif app.selected_host_inclusion == "Host"
-                app.MatrixTable.Visible    = 'on';
-                app.InclusionTable.Visible = 'off';
                 update_matrix_table(app)
             end
 
@@ -3476,12 +3548,12 @@ end
             end
 
             if ~exist('colName') %#ok
-                colName = 'Analyte';
+                colName = 'Internal standard';
             end
 
             sensVarNames = string(app.base.project.session.spot.sensitivities{app.BracketidDropDown.Value, app.selected_CAL}.Properties.VariableNames');
 
-            if contains(colName, 'Analyte') && strcmp(app.selected_table, 'MatrixTable')
+            if contains(colName, 'Internal standard') && strcmp(app.selected_table, 'MatrixTable')
 
                 if ~isempty(app.selected_CAL)
                     app.AnalyteListBox.Visible   = 'on';
@@ -3815,25 +3887,17 @@ end
 
             end
 
-            % read in the Oxide.xlsx
-            try
-                if ~isfield(app.base.project.session.config, 'total_oxides_path') || ...
-                        ~isfolder(app.base.project.session.config.total_oxides_path)
-
-                    % Check if the main app has the path property set (User Documents)
-                    if isprop(app.sourceapp, 'default_oxides_path') && ~isempty(app.sourceapp.default_oxides_path)
-                        app.base.project.session.config.total_oxides_path = app.sourceapp.default_oxides_path;
-
-                        % Fallback (Installation Directory)
-                    elseif exist(fullfile(app.sourceapp.installpath, 'Total_Oxide_Calculations'), 'dir')
-                        app.base.project.session.config.total_oxides_path = fullfile(app.sourceapp.installpath, 'Total_Oxide_Calculations');
-                    end
-                end
-
-            catch ME
-                DisplayError(ME,'Error reading Total Oxides Path')
-                message={'Error reading Total Oxides Path'};
-                uialert(app.UIFigure,message,' Error');
+            % Oxides for the Total Oxides calculation, stored with the session
+            if ~isfield(app.base.project.session, 'oxides')
+                app.base.project.session.oxides = default_oxides();
+            end
+            if ~isfield(app.base.project.session.oxides, 'include_in_total')
+                % quantified with Oxides.csv: every element in the list was in the total
+                app.base.project.session.oxides.include_in_total = ...
+                    repmat("Yes", numel(app.base.project.session.oxides.element_names), 1);
+            end
+            if isfield(app.base.project.session.config, 'total_oxides_path')
+                app.base.project.session.config = rmfield(app.base.project.session.config, 'total_oxides_path');
             end
 
             if isfield(app.base.project.session.config, 'internal_standard_uncertainty') && ...
@@ -3927,15 +3991,21 @@ end
 
         % Cell edit callback: MatrixTable
         function MatrixTableCellEdit(app, event)
+            indices     = event.Indices;
+            newData     = event.NewData;
+            column_name = app.MatrixTable.ColumnName{indices(2)};
+
+            % grey cell: the column does not apply to this spot, so the input is ignored
+            if app.matrix_table_grey(indices(1), indices(2))
+                update_matrix_table(app)   % shows the table again without the typed value
+                return
+            end
+
             changes = check_changes(app, 'quantification');
             if changes == false
                 return
             end
             app.editstatus = true;
-
-            indices     = event.Indices;
-            newData     = event.NewData;
-            column_name = app.MatrixTable.ColumnName{indices(2)};
 
             % "from <CAL>" (value taken from another calibrator) is only valid in the mass fraction column
             keep_reference = (ischar(newData) || isstring(newData)) && ...
@@ -3959,17 +4029,21 @@ end
             c = app.selected_CAL;
 
             for spot_idx = app.selected_spot'
+                % skip selected spots for which this column is grey
+                row = find(app.MatrixTable.Data{:, '#'} == spot_idx);
+                if isempty(row) || app.matrix_table_grey(row, indices(2))
+                    continue
+                end
+
                 switch column_name
                     case '[µg/g]'
-                        app.base.project.session.spot.internal_standard_mass_fraction{b, c}{spot_idx} = newData;
-                    case '± 1σ [µg/g]'
-                        is_frac = app.base.project.session.spot.internal_standard_mass_fraction{b, c}{spot_idx};
-                        is_val  = app.base.project.session.spot.internal_standard{b, c}(spot_idx);
-                        takes_value_from_other_calibrator = ~isempty(is_frac) && startsWith(string(is_frac), 'from');
-                        % a value inherited from another calibrator carries its own uncertainty, so an input here is discarded
-                        if ~isequal(is_val, 'Total Oxides') && ~takes_value_from_other_calibrator
-                            app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{b, c}(spot_idx) = newData;
+                        value = newData;
+                        if isnumeric(value) && isnan(value)
+                            value = [];   % [] means "not set" in this field
                         end
+                        app.base.project.session.spot.internal_standard_mass_fraction{b, c}{spot_idx} = value;
+                    case '± 1σ [µg/g]'
+                        app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{b, c}(spot_idx) = newData;
                     case '% Total Oxides'
                         app.base.project.session.spot.internal_standard_oxide_wt{b, c}(spot_idx) = newData;
                     case '± 1σ [%]'
@@ -4144,7 +4218,11 @@ end
 
         % Button pushed function: ApplyButton
         function ApplyButtonPushed(app, event)
-           changes = check_changes(app, 'quantification');
+            if isempty(app.StringCompareDropDown.Items)
+                return   % no value columns shown yet
+            end
+
+            changes = check_changes(app, 'quantification');
             if changes == false
                 return
             end
@@ -4270,24 +4348,30 @@ end
 
             else
 
+                column = find(strcmp(app.MatrixTable.ColumnName, colName));
+
                 for spot_idx = app.selected_spot'
+                    % skip selected spots for which this column is grey
+                    row = find(app.MatrixTable.Data{:, '#'} == spot_idx);
+                    if isempty(row) || app.matrix_table_grey(row, column)
+                        continue
+                    end
+
                     switch colName
                         case '[µg/g]'
-                            app.base.project.session.spot.internal_standard_mass_fraction{app.BracketidDropDown.Value, app.selected_CAL}{spot_idx} = newData;
-                        case '± 1σ [µg/g]'
-                            is_frac = app.base.project.session.spot.internal_standard_mass_fraction{app.BracketidDropDown.Value, app.selected_CAL}{spot_idx};
-                            is_val  = app.base.project.session.spot.internal_standard{app.BracketidDropDown.Value, app.selected_CAL}(spot_idx);
-                            takes_value_from_other_calibrator = ~isempty(is_frac) && startsWith(string(is_frac), 'from');
-                            % a value inherited from another calibrator carries its own uncertainty, so an input here is discarded
-                            if ~isequal(is_val, 'Total Oxides') && ~takes_value_from_other_calibrator
-                                app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{app.BracketidDropDown.Value, app.selected_CAL}(spot_idx) = newData;
+                            value = newData;
+                            if isnumeric(value) && isnan(value)
+                                value = [];   % [] means "not set" in this field
                             end
+                            app.base.project.session.spot.internal_standard_mass_fraction{bracket_id, calibrator_index}{spot_idx} = value;
+                        case '± 1σ [µg/g]'
+                            app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{bracket_id, calibrator_index}(spot_idx) = newData;
                         case '% Total Oxides'
-                            app.base.project.session.spot.internal_standard_oxide_wt{app.BracketidDropDown.Value, app.selected_CAL}(spot_idx) = newData;
+                            app.base.project.session.spot.internal_standard_oxide_wt{bracket_id, calibrator_index}(spot_idx) = newData;
                         case '± 1σ [%]'
-                            app.base.project.session.spot.internal_standard_oxide_wt_uncertainty{app.BracketidDropDown.Value, app.selected_CAL}(spot_idx) = newData;
+                            app.base.project.session.spot.internal_standard_oxide_wt_uncertainty{bracket_id, calibrator_index}(spot_idx) = newData;
                         case 'FeO/(FeO + Fe2O3)'
-                            app.base.project.session.spot.Fe_ratio_for_total_oxide{app.BracketidDropDown.Value, app.selected_CAL}(spot_idx) = newData;
+                            app.base.project.session.spot.Fe_ratio_for_total_oxide{bracket_id, calibrator_index}(spot_idx) = newData;
                     end
                 end
 
@@ -4653,7 +4737,7 @@ end
             app.selected_spot = selected_spot_indices;
         end
 
-        % Value changed function: HostInclusionDropDown
+        % Callback function
         function HostInclusionDropDownValueChanged(app, event)
             app.selected_host_inclusion = app.HostInclusionDropDown.Value;
 
@@ -4818,7 +4902,7 @@ end
 
         end
 
-        % Button pushed function: ExportTableButton_2
+        % Callback function
         function ExportTableButton_2Pushed(app, event)
 
             fig = app.UIFigure;
@@ -4863,7 +4947,7 @@ end
 
         end
 
-        % Button pushed function: ImportTableButton
+        % Callback function
         function ImportTableButtonPushed(app, event)
 
             fig = app.UIFigure;
@@ -5228,6 +5312,24 @@ end
           end
 
         end
+
+        % Selection change function: TabGroup2
+        function TabGroup2SelectionChanged(app, event)
+            switch event.NewValue.Tag
+                case 'matrix'
+                    app.selected_host_inclusion = "Host";
+                    app.selected_table          = 'MatrixTable';
+                case 'inclusion'
+                    app.selected_host_inclusion = "Inclusion";
+                    app.selected_table          = 'InclusionTable';
+            end
+
+            update_quantification_module_GUI(app)
+            if app.selected_host_inclusion == "Inclusion"
+                update_inclusion_table_style(app)
+            end
+
+        end
     end
 
     % Component initialization
@@ -5297,19 +5399,19 @@ end
             app.ApplytoallCalibratorsButton = uibutton(app.InternalStandardizationTab, 'push');
             app.ApplytoallCalibratorsButton.ButtonPushedFcn = createCallbackFcn(app, @ApplytoallCalibratorsButtonPushed, true);
             app.ApplytoallCalibratorsButton.Tooltip = {'I hate this button'};
-            app.ApplytoallCalibratorsButton.Position = [606 21 150 26];
+            app.ApplytoallCalibratorsButton.Position = [562 5 150 26];
             app.ApplytoallCalibratorsButton.Text = 'Apply to all Calibrators';
 
             % Create ResetButton
             app.ResetButton = uibutton(app.InternalStandardizationTab, 'push');
             app.ResetButton.ButtonPushedFcn = createCallbackFcn(app, @ResetButtonPushed, true);
-            app.ResetButton.Position = [516 21 83 26];
+            app.ResetButton.Position = [464 5 83 26];
             app.ResetButton.Text = 'Reset';
 
             % Create Panel
             app.Panel = uipanel(app.InternalStandardizationTab);
             app.Panel.BorderType = 'none';
-            app.Panel.Position = [23 19 360 53];
+            app.Panel.Position = [23 3 360 53];
 
             % Create GridLayout
             app.GridLayout = uigridlayout(app.Panel);
@@ -5360,52 +5462,6 @@ end
             app.SpotnamecontainsEditField.Layout.Row = 1;
             app.SpotnamecontainsEditField.Layout.Column = 2;
 
-            % Create AnalyteListBox
-            app.AnalyteListBox = uilistbox(app.InternalStandardizationTab);
-            app.AnalyteListBox.Items = {};
-            app.AnalyteListBox.ValueChangedFcn = createCallbackFcn(app, @AnalyteListBoxValueChanged, true);
-            app.AnalyteListBox.Visible = 'off';
-            app.AnalyteListBox.Position = [766 57 103 564];
-            app.AnalyteListBox.Value = {};
-
-            % Create fromCALListBox
-            app.fromCALListBox = uilistbox(app.InternalStandardizationTab);
-            app.fromCALListBox.Items = {};
-            app.fromCALListBox.ValueChangedFcn = createCallbackFcn(app, @fromCALListBoxValueChanged, true);
-            app.fromCALListBox.Visible = 'off';
-            app.fromCALListBox.Position = [766 382 103 239];
-            app.fromCALListBox.Value = {};
-
-            % Create MatrixTable
-            app.MatrixTable = uitable(app.InternalStandardizationTab);
-            app.MatrixTable.ColumnName = '';
-            app.MatrixTable.ColumnWidth = {'fit'};
-            app.MatrixTable.RowName = {};
-            app.MatrixTable.ColumnEditable = [false false false true true true];
-            app.MatrixTable.RowStriping = 'off';
-            app.MatrixTable.CellEditCallback = createCallbackFcn(app, @MatrixTableCellEdit, true);
-            app.MatrixTable.SelectionChangedFcn = createCallbackFcn(app, @MatrixTableSelectionChanged, true);
-            app.MatrixTable.Position = [10 80 746 545];
-
-            % Create InclusionTable
-            app.InclusionTable = uitable(app.InternalStandardizationTab);
-            app.InclusionTable.ColumnName = '';
-            app.InclusionTable.ColumnWidth = {'fit'};
-            app.InclusionTable.RowName = {};
-            app.InclusionTable.ColumnEditable = [false false false true true true false true true];
-            app.InclusionTable.RowStriping = 'off';
-            app.InclusionTable.CellEditCallback = createCallbackFcn(app, @InclusionTableCellEdit, true);
-            app.InclusionTable.SelectionChangedFcn = createCallbackFcn(app, @InclusionTableSelectionChanged, true);
-            app.InclusionTable.Visible = 'off';
-            app.InclusionTable.Position = [12 79 744 545];
-
-            % Create HostInclusionDropDown
-            app.HostInclusionDropDown = uidropdown(app.InternalStandardizationTab);
-            app.HostInclusionDropDown.Items = {};
-            app.HostInclusionDropDown.ValueChangedFcn = createCallbackFcn(app, @HostInclusionDropDownValueChanged, true);
-            app.HostInclusionDropDown.Position = [598 631 150 27];
-            app.HostInclusionDropDown.Value = {};
-
             % Create BracketidDropDownLabel
             app.BracketidDropDownLabel = uilabel(app.InternalStandardizationTab);
             app.BracketidDropDownLabel.HorizontalAlignment = 'right';
@@ -5422,7 +5478,7 @@ end
             % Create CalibratorDropDownLabel
             app.CalibratorDropDownLabel = uilabel(app.InternalStandardizationTab);
             app.CalibratorDropDownLabel.HorizontalAlignment = 'right';
-            app.CalibratorDropDownLabel.Position = [57 631 151 27];
+            app.CalibratorDropDownLabel.Position = [146 631 62 27];
             app.CalibratorDropDownLabel.Text = 'Calibrator';
 
             % Create CalibratorDropDown
@@ -5439,17 +5495,109 @@ end
             app.ProceedtoResultsModuleButton.Position = [766 2 103 53];
             app.ProceedtoResultsModuleButton.Text = 'Proceed to Results Module';
 
-            % Create ExportTableButton_2
-            app.ExportTableButton_2 = uibutton(app.InternalStandardizationTab, 'push');
-            app.ExportTableButton_2.ButtonPushedFcn = createCallbackFcn(app, @ExportTableButton_2Pushed, true);
-            app.ExportTableButton_2.Position = [389 50 115 22];
-            app.ExportTableButton_2.Text = 'Export Table';
+            % Create TabGroup2
+            app.TabGroup2 = uitabgroup(app.InternalStandardizationTab);
+            app.TabGroup2.SelectionChangedFcn = createCallbackFcn(app, @TabGroup2SelectionChanged, true);
+            app.TabGroup2.Position = [3 59 877 566];
 
-            % Create ImportTableButton
-            app.ImportTableButton = uibutton(app.InternalStandardizationTab, 'push');
-            app.ImportTableButton.ButtonPushedFcn = createCallbackFcn(app, @ImportTableButtonPushed, true);
-            app.ImportTableButton.Position = [516 50 83 22];
-            app.ImportTableButton.Text = 'Import Table';
+            % Create MatrixTab
+            app.MatrixTab = uitab(app.TabGroup2);
+            app.MatrixTab.Title = 'Matrix';
+            app.MatrixTab.Tag = 'matrix';
+
+            % Create AnalyteListBox
+            app.AnalyteListBox = uilistbox(app.MatrixTab);
+            app.AnalyteListBox.Items = {};
+            app.AnalyteListBox.ValueChangedFcn = createCallbackFcn(app, @AnalyteListBoxValueChanged, true);
+            app.AnalyteListBox.Visible = 'off';
+            app.AnalyteListBox.Position = [775 0 101 542];
+            app.AnalyteListBox.Value = {};
+
+            % Create fromCALListBox
+            app.fromCALListBox = uilistbox(app.MatrixTab);
+            app.fromCALListBox.Items = {};
+            app.fromCALListBox.ValueChangedFcn = createCallbackFcn(app, @fromCALListBoxValueChanged, true);
+            app.fromCALListBox.Visible = 'off';
+            app.fromCALListBox.Position = [775 303 101 239];
+            app.fromCALListBox.Value = {};
+
+            % Create MatrixTable
+            app.MatrixTable = uitable(app.MatrixTab);
+            app.MatrixTable.ColumnName = '';
+            app.MatrixTable.ColumnWidth = {'fit'};
+            app.MatrixTable.RowName = {};
+            app.MatrixTable.ColumnEditable = [false false false true true true];
+            app.MatrixTable.RowStriping = 'off';
+            app.MatrixTable.CellEditCallback = createCallbackFcn(app, @MatrixTableCellEdit, true);
+            app.MatrixTable.SelectionChangedFcn = createCallbackFcn(app, @MatrixTableSelectionChanged, true);
+            app.MatrixTable.Position = [1 1 764 541];
+
+            % Create InclusionTab
+            app.InclusionTab = uitab(app.TabGroup2);
+            app.InclusionTab.Title = 'Inclusion';
+            app.InclusionTab.Tag = 'inclusion';
+
+            % Create InclusionTable
+            app.InclusionTable = uitable(app.InclusionTab);
+            app.InclusionTable.ColumnName = '';
+            app.InclusionTable.ColumnWidth = {'fit'};
+            app.InclusionTable.RowName = {};
+            app.InclusionTable.ColumnEditable = [false false false true true true false true true];
+            app.InclusionTable.RowStriping = 'off';
+            app.InclusionTable.CellEditCallback = createCallbackFcn(app, @InclusionTableCellEdit, true);
+            app.InclusionTable.SelectionChangedFcn = createCallbackFcn(app, @InclusionTableSelectionChanged, true);
+            app.InclusionTable.Position = [1 197 875 345];
+
+            % Create UnmixingPanel
+            app.UnmixingPanel = uipanel(app.InclusionTab);
+            app.UnmixingPanel.Title = 'Unmixing';
+            app.UnmixingPanel.Position = [445 0 431 198];
+
+            % Create xfromDropDownLabel
+            app.xfromDropDownLabel = uilabel(app.UnmixingPanel);
+            app.xfromDropDownLabel.HorizontalAlignment = 'right';
+            app.xfromDropDownLabel.Position = [60 146 39 22];
+            app.xfromDropDownLabel.Text = 'x from';
+
+            % Create xfromDropDown
+            app.xfromDropDown = uidropdown(app.UnmixingPanel);
+            app.xfromDropDown.Items = {};
+            app.xfromDropDown.Position = [114 146 234 22];
+            app.xfromDropDown.Value = {};
+
+            % Create HostfromspotDropDownLabel
+            app.HostfromspotDropDownLabel = uilabel(app.UnmixingPanel);
+            app.HostfromspotDropDownLabel.HorizontalAlignment = 'right';
+            app.HostfromspotDropDownLabel.Position = [15 115 84 22];
+            app.HostfromspotDropDownLabel.Text = 'Host from spot';
+
+            % Create HostfromspotDropDown
+            app.HostfromspotDropDown = uidropdown(app.UnmixingPanel);
+            app.HostfromspotDropDown.Items = {};
+            app.HostfromspotDropDown.Position = [114 115 234 22];
+            app.HostfromspotDropDown.Value = {};
+
+            % Create InternalStandardPanel
+            app.InternalStandardPanel = uipanel(app.InclusionTab);
+            app.InternalStandardPanel.Title = 'Internal Standard';
+            app.InternalStandardPanel.Position = [1 0 445 198];
+
+            % Create TypeDropDownLabel
+            app.TypeDropDownLabel = uilabel(app.InternalStandardPanel);
+            app.TypeDropDownLabel.HorizontalAlignment = 'right';
+            app.TypeDropDownLabel.Position = [76 145 32 22];
+            app.TypeDropDownLabel.Text = 'Type';
+
+            % Create TypeDropDown
+            app.TypeDropDown = uidropdown(app.InternalStandardPanel);
+            app.TypeDropDown.Items = {};
+            app.TypeDropDown.Position = [123 145 234 22];
+            app.TypeDropDown.Value = {};
+
+            % Create ApplytoselectedspotsButton
+            app.ApplytoselectedspotsButton = uibutton(app.InternalStandardPanel, 'push');
+            app.ApplytoselectedspotsButton.Position = [276 4 165 40];
+            app.ApplytoselectedspotsButton.Text = 'Apply to selected spots';
 
             % Create MatrixSensitivityFactorMSFTab
             app.MatrixSensitivityFactorMSFTab = uitab(app.TabGroup);
@@ -5567,6 +5715,254 @@ end
             app.ResultsButton.Layout.Row = 1;
             app.ResultsButton.Layout.Column = 6;
             app.ResultsButton.Text = 'Results';
+
+            % Create TwoISPanel
+            app.TwoISPanel = uipanel(app.UIFigure);
+            app.TwoISPanel.BorderType = 'none';
+            app.TwoISPanel.Position = [972 108 416 91];
+
+            % Create TwoISValueEditField
+            app.TwoISValueEditField = uieditfield(app.TwoISPanel, 'numeric');
+            app.TwoISValueEditField.LowerLimitInclusive = 'off';
+            app.TwoISValueEditField.Limits = [0 Inf];
+            app.TwoISValueEditField.Position = [194 29 103 22];
+            app.TwoISValueEditField.Value = 42;
+
+            % Create ggLabel_2
+            app.ggLabel_2 = uilabel(app.TwoISPanel);
+            app.ggLabel_2.Position = [232 6 29 22];
+            app.ggLabel_2.Text = 'µg/g';
+
+            % Create SourceIS2Label
+            app.SourceIS2Label = uilabel(app.TwoISPanel);
+            app.SourceIS2Label.HorizontalAlignment = 'right';
+            app.SourceIS2Label.Position = [10 58 72 22];
+            app.SourceIS2Label.Text = 'Source I.S.2';
+
+            % Create SourceIS2DropDown
+            app.SourceIS2DropDown = uidropdown(app.TwoISPanel);
+            app.SourceIS2DropDown.Items = {};
+            app.SourceIS2DropDown.Position = [96 58 235 22];
+            app.SourceIS2DropDown.Value = {};
+
+            % Create AnalyteIS2DropDownLabel
+            app.AnalyteIS2DropDownLabel = uilabel(app.TwoISPanel);
+            app.AnalyteIS2DropDownLabel.HorizontalAlignment = 'right';
+            app.AnalyteIS2DropDownLabel.Position = [10 29 72 22];
+            app.AnalyteIS2DropDownLabel.Text = 'Analyte I.S.2';
+
+            % Create AnalyteIS2DropDown
+            app.AnalyteIS2DropDown = uidropdown(app.TwoISPanel);
+            app.AnalyteIS2DropDown.Items = {};
+            app.AnalyteIS2DropDown.Position = [96 29 89 22];
+            app.AnalyteIS2DropDown.Value = {};
+
+            % Create Label
+            app.Label = uilabel(app.TwoISPanel);
+            app.Label.HorizontalAlignment = 'right';
+            app.Label.Position = [318 28 15 22];
+            app.Label.Text = '±';
+
+            % Create TwoISUncertaintyEditField
+            app.TwoISUncertaintyEditField = uieditfield(app.TwoISPanel, 'numeric');
+            app.TwoISUncertaintyEditField.Limits = [0 Inf];
+            app.TwoISUncertaintyEditField.Position = [336 28 70 22];
+
+            % Create ggLabel
+            app.ggLabel = uilabel(app.TwoISPanel);
+            app.ggLabel.Position = [357 6 29 22];
+            app.ggLabel.Text = 'µg/g';
+
+            % Create RatioPanel
+            app.RatioPanel = uipanel(app.UIFigure);
+            app.RatioPanel.BorderType = 'none';
+            app.RatioPanel.Position = [968 -28 416 91];
+
+            % Create RatioValueEditField
+            app.RatioValueEditField = uieditfield(app.RatioPanel, 'numeric');
+            app.RatioValueEditField.LowerLimitInclusive = 'off';
+            app.RatioValueEditField.Limits = [0 Inf];
+            app.RatioValueEditField.Position = [106 13 89 22];
+            app.RatioValueEditField.Value = 42;
+
+            % Create RatiooftwoelementmassfractionsintheinclusionLabel
+            app.RatiooftwoelementmassfractionsintheinclusionLabel = uilabel(app.RatioPanel);
+            app.RatiooftwoelementmassfractionsintheinclusionLabel.HorizontalAlignment = 'center';
+            app.RatiooftwoelementmassfractionsintheinclusionLabel.WordWrap = 'on';
+            app.RatiooftwoelementmassfractionsintheinclusionLabel.Position = [313 11 93 64];
+            app.RatiooftwoelementmassfractionsintheinclusionLabel.Text = 'Ratio of two element mass fractions in the inclusion';
+
+            % Create RatioabDropDownLabel
+            app.RatioabDropDownLabel = uilabel(app.RatioPanel);
+            app.RatioabDropDownLabel.HorizontalAlignment = 'right';
+            app.RatioabDropDownLabel.Position = [38 43 54 22];
+            app.RatioabDropDownLabel.Text = 'Ratio a/b';
+
+            % Create RatioaDropDown
+            app.RatioaDropDown = uidropdown(app.RatioPanel);
+            app.RatioaDropDown.Items = {};
+            app.RatioaDropDown.Position = [106 43 89 22];
+            app.RatioaDropDown.Value = {};
+
+            % Create EditField_4Label
+            app.EditField_4Label = uilabel(app.RatioPanel);
+            app.EditField_4Label.HorizontalAlignment = 'right';
+            app.EditField_4Label.Position = [205 11 15 22];
+            app.EditField_4Label.Text = '±';
+
+            % Create RatioUncertaintyEditField
+            app.RatioUncertaintyEditField = uieditfield(app.RatioPanel, 'numeric');
+            app.RatioUncertaintyEditField.Limits = [0 Inf];
+            app.RatioUncertaintyEditField.Position = [223 11 70 22];
+
+            % Create RatiobDropDown
+            app.RatiobDropDown = uidropdown(app.RatioPanel);
+            app.RatiobDropDown.Items = {};
+            app.RatiobDropDown.Position = [204 43 89 22];
+            app.RatiobDropDown.Value = {};
+
+            % Create RatioabDropDownLabel_2
+            app.RatioabDropDownLabel_2 = uilabel(app.RatioPanel);
+            app.RatioabDropDownLabel_2.HorizontalAlignment = 'right';
+            app.RatioabDropDownLabel_2.Position = [27 11 66 22];
+            app.RatioabDropDownLabel_2.Text = 'Ratio value';
+
+            % Create aLabel
+            app.aLabel = uilabel(app.RatioPanel);
+            app.aLabel.HorizontalAlignment = 'center';
+            app.aLabel.Position = [138 67 25 22];
+            app.aLabel.Text = 'a';
+
+            % Create bLabel
+            app.bLabel = uilabel(app.RatioPanel);
+            app.bLabel.HorizontalAlignment = 'center';
+            app.bLabel.Position = [237 65 25 22];
+            app.bLabel.Text = 'b';
+
+            % Create XPanel
+            app.XPanel = uipanel(app.UIFigure);
+            app.XPanel.BorderType = 'none';
+            app.XPanel.Position = [982 -163 416 91];
+
+            % Create xValueEditField
+            app.xValueEditField = uieditfield(app.XPanel, 'numeric');
+            app.xValueEditField.LowerLimitInclusive = 'off';
+            app.xValueEditField.Limits = [0 1];
+            app.xValueEditField.Position = [106 58 89 22];
+            app.xValueEditField.Value = 0.5;
+
+            % Create EditField_4Label_2
+            app.EditField_4Label_2 = uilabel(app.XPanel);
+            app.EditField_4Label_2.HorizontalAlignment = 'right';
+            app.EditField_4Label_2.Position = [205 56 15 22];
+            app.EditField_4Label_2.Text = '±';
+
+            % Create xUncertaintyEditField
+            app.xUncertaintyEditField = uieditfield(app.XPanel, 'numeric');
+            app.xUncertaintyEditField.Position = [223 56 70 22];
+
+            % Create xDropDownLabel
+            app.xDropDownLabel = uilabel(app.XPanel);
+            app.xDropDownLabel.HorizontalAlignment = 'right';
+            app.xDropDownLabel.Position = [40 56 53 22];
+            app.xDropDownLabel.Text = 'x (0 to 1)';
+
+            % Create ISPanel
+            app.ISPanel = uipanel(app.UIFigure);
+            app.ISPanel.BorderType = 'none';
+            app.ISPanel.Position = [-489 122 409 91];
+
+            % Create ISValueEditField
+            app.ISValueEditField = uieditfield(app.ISPanel, 'numeric');
+            app.ISValueEditField.LowerLimitInclusive = 'off';
+            app.ISValueEditField.Limits = [0 Inf];
+            app.ISValueEditField.Position = [194 29 103 22];
+            app.ISValueEditField.Value = 42;
+
+            % Create ggLabel_3
+            app.ggLabel_3 = uilabel(app.ISPanel);
+            app.ggLabel_3.Position = [232 6 29 22];
+            app.ggLabel_3.Text = 'µg/g';
+
+            % Create SourceISDropDownLabel
+            app.SourceISDropDownLabel = uilabel(app.ISPanel);
+            app.SourceISDropDownLabel.HorizontalAlignment = 'right';
+            app.SourceISDropDownLabel.Position = [17 58 65 22];
+            app.SourceISDropDownLabel.Text = 'Source I.S.';
+
+            % Create SourceISDropDown
+            app.SourceISDropDown = uidropdown(app.ISPanel);
+            app.SourceISDropDown.Items = {};
+            app.SourceISDropDown.Position = [96 58 235 22];
+            app.SourceISDropDown.Value = {};
+
+            % Create AnalyteISDropDownLabel
+            app.AnalyteISDropDownLabel = uilabel(app.ISPanel);
+            app.AnalyteISDropDownLabel.HorizontalAlignment = 'right';
+            app.AnalyteISDropDownLabel.Position = [10 29 72 22];
+            app.AnalyteISDropDownLabel.Text = 'Analyte I.S.';
+
+            % Create AnalyteISDropDown
+            app.AnalyteISDropDown = uidropdown(app.ISPanel);
+            app.AnalyteISDropDown.Items = {};
+            app.AnalyteISDropDown.Position = [96 29 89 22];
+            app.AnalyteISDropDown.Value = {};
+
+            % Create Label_2
+            app.Label_2 = uilabel(app.ISPanel);
+            app.Label_2.HorizontalAlignment = 'right';
+            app.Label_2.Position = [318 28 15 22];
+            app.Label_2.Text = '±';
+
+            % Create ISUncertaintyEditField
+            app.ISUncertaintyEditField = uieditfield(app.ISPanel, 'numeric');
+            app.ISUncertaintyEditField.Limits = [0 Inf];
+            app.ISUncertaintyEditField.Position = [336 28 70 22];
+
+            % Create ggLabel_4
+            app.ggLabel_4 = uilabel(app.ISPanel);
+            app.ggLabel_4.Position = [357 6 29 22];
+            app.ggLabel_4.Text = 'µg/g';
+
+            % Create TotalOxidesPanel
+            app.TotalOxidesPanel = uipanel(app.UIFigure);
+            app.TotalOxidesPanel.BorderType = 'none';
+            app.TotalOxidesPanel.Position = [-511 -16 416 81];
+
+            % Create TotalOxideEditField
+            app.TotalOxideEditField = uieditfield(app.TotalOxidesPanel, 'numeric');
+            app.TotalOxideEditField.LowerLimitInclusive = 'off';
+            app.TotalOxideEditField.Limits = [0 100];
+            app.TotalOxideEditField.Position = [96 47 103 22];
+            app.TotalOxideEditField.Value = 42;
+
+            % Create Label_3
+            app.Label_3 = uilabel(app.TotalOxidesPanel);
+            app.Label_3.HorizontalAlignment = 'right';
+            app.Label_3.Position = [220 46 15 22];
+            app.Label_3.Text = '±';
+
+            % Create TotalOxideUncertaintyEditField
+            app.TotalOxideUncertaintyEditField = uieditfield(app.TotalOxidesPanel, 'numeric');
+            app.TotalOxideUncertaintyEditField.Limits = [0 Inf];
+            app.TotalOxideUncertaintyEditField.Position = [238 46 70 22];
+
+            % Create TotalOxideLabel
+            app.TotalOxideLabel = uilabel(app.TotalOxidesPanel);
+            app.TotalOxideLabel.Position = [17 47 79 22];
+            app.TotalOxideLabel.Text = '% Total Oxide';
+
+            % Create FeRatioEditField
+            app.FeRatioEditField = uieditfield(app.TotalOxidesPanel, 'numeric');
+            app.FeRatioEditField.LowerLimitInclusive = 'off';
+            app.FeRatioEditField.Limits = [0 1];
+            app.FeRatioEditField.Position = [132 12 103 22];
+            app.FeRatioEditField.Value = 1;
+
+            % Create FeOFeOFe2O3Label
+            app.FeOFeOFe2O3Label = uilabel(app.TotalOxidesPanel);
+            app.FeOFeOFe2O3Label.Position = [16 12 107 22];
+            app.FeOFeOFe2O3Label.Text = 'FeO/(FeO+Fe2O3)';
 
             % Show the figure after all components are created
             app.UIFigure.Visible = 'on';
