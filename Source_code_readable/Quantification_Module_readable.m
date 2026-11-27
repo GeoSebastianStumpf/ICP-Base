@@ -1,4 +1,4 @@
-% GENERATED from Quantification_Module.mlapp on 2026-11-27 13:58 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
+% GENERATED from Quantification_Module.mlapp on 2026-11-27 17:08 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
 classdef Quantification_Module_readable < matlab.apps.AppBase
 
     % Properties that correspond to app components
@@ -7,27 +7,38 @@ classdef Quantification_Module_readable < matlab.apps.AppBase
         BaseMenu                        matlab.ui.container.Menu
         ExitMenu                        matlab.ui.container.Menu
         SettingsMenu                    matlab.ui.container.Menu
-        ChangeTotalOxidesFolderMenu     matlab.ui.container.Menu
-        ShowOxidesthatwillbeusedMenu    matlab.ui.container.Menu
+        TotalOxideSettingsMenu          matlab.ui.container.Menu
         PropagateuncertaintiesMenu      matlab.ui.container.Menu
         EnableinternalstandarduncertaintyMenu  matlab.ui.container.Menu
-        TotalOxidesPanel                matlab.ui.container.Panel
-        FeOFeOFe2O3Label                matlab.ui.control.Label
-        FeRatioEditField                matlab.ui.control.NumericEditField
-        TotalOxideLabel                 matlab.ui.control.Label
-        TotalOxideUncertaintyEditField  matlab.ui.control.NumericEditField
-        Label_3                         matlab.ui.control.Label
-        TotalOxideEditField             matlab.ui.control.NumericEditField
-        ISPanel                         matlab.ui.container.Panel
-        ggLabel_4                       matlab.ui.control.Label
-        ISUncertaintyEditField          matlab.ui.control.NumericEditField
-        Label_2                         matlab.ui.control.Label
-        AnalyteISDropDown               matlab.ui.control.DropDown
-        AnalyteISDropDownLabel          matlab.ui.control.Label
-        SourceISDropDown                matlab.ui.control.DropDown
-        SourceISDropDownLabel           matlab.ui.control.Label
-        ggLabel_3                       matlab.ui.control.Label
-        ISValueEditField                matlab.ui.control.NumericEditField
+        GridLayout2                     matlab.ui.container.GridLayout
+        ProgressPanel                   matlab.ui.container.Panel
+        GridLayout3                     matlab.ui.container.GridLayout
+        ResultsButton                   matlab.ui.control.Button
+        QuantificationButton            matlab.ui.control.Button
+        DriftButton                     matlab.ui.control.Button
+        ClassificationButton            matlab.ui.control.Button
+        ImportButton                    matlab.ui.control.Button
+        IntervalButton                  matlab.ui.control.Button
+        TabGroup                        matlab.ui.container.TabGroup
+        InternalStandardizationTab      matlab.ui.container.Tab
+        EnterISvaluesasoxidesCheckBox   matlab.ui.control.CheckBox
+        TabGroup2                       matlab.ui.container.TabGroup
+        MatrixTab                       matlab.ui.container.Tab
+        MatrixTable                     matlab.ui.control.Table
+        fromCALListBox                  matlab.ui.control.ListBox
+        AnalyteListBox                  matlab.ui.control.ListBox
+        InclusionTab                    matlab.ui.container.Tab
+        InternalStandardPanel           matlab.ui.container.Panel
+        ApplytoselectedspotsButton      matlab.ui.control.Button
+        TypeDropDown                    matlab.ui.control.DropDown
+        TypeDropDownLabel               matlab.ui.control.Label
+        UnmixingPanel                   matlab.ui.container.Panel
+        HostfromspotDropDown            matlab.ui.control.DropDown
+        HostfromspotDropDownLabel       matlab.ui.control.Label
+        xfromDropDown                   matlab.ui.control.DropDown
+        xfromDropDownLabel              matlab.ui.control.Label
+        InclusionTable                  matlab.ui.control.Table
+        Tab                             matlab.ui.container.Tab
         XPanel                          matlab.ui.container.Panel
         xDropDownLabel                  matlab.ui.control.Label
         xUncertaintyEditField           matlab.ui.control.NumericEditField
@@ -54,33 +65,23 @@ classdef Quantification_Module_readable < matlab.apps.AppBase
         SourceIS2Label                  matlab.ui.control.Label
         ggLabel_2                       matlab.ui.control.Label
         TwoISValueEditField             matlab.ui.control.NumericEditField
-        GridLayout2                     matlab.ui.container.GridLayout
-        ProgressPanel                   matlab.ui.container.Panel
-        GridLayout3                     matlab.ui.container.GridLayout
-        ResultsButton                   matlab.ui.control.Button
-        QuantificationButton            matlab.ui.control.Button
-        DriftButton                     matlab.ui.control.Button
-        ClassificationButton            matlab.ui.control.Button
-        ImportButton                    matlab.ui.control.Button
-        IntervalButton                  matlab.ui.control.Button
-        TabGroup                        matlab.ui.container.TabGroup
-        InternalStandardizationTab      matlab.ui.container.Tab
-        TabGroup2                       matlab.ui.container.TabGroup
-        MatrixTab                       matlab.ui.container.Tab
-        MatrixTable                     matlab.ui.control.Table
-        fromCALListBox                  matlab.ui.control.ListBox
-        AnalyteListBox                  matlab.ui.control.ListBox
-        InclusionTab                    matlab.ui.container.Tab
-        InternalStandardPanel           matlab.ui.container.Panel
-        ApplytoselectedspotsButton      matlab.ui.control.Button
-        TypeDropDown                    matlab.ui.control.DropDown
-        TypeDropDownLabel               matlab.ui.control.Label
-        UnmixingPanel                   matlab.ui.container.Panel
-        HostfromspotDropDown            matlab.ui.control.DropDown
-        HostfromspotDropDownLabel       matlab.ui.control.Label
-        xfromDropDown                   matlab.ui.control.DropDown
-        xfromDropDownLabel              matlab.ui.control.Label
-        InclusionTable                  matlab.ui.control.Table
+        TotalOxidesPanel                matlab.ui.container.Panel
+        FeOFeOFe2O3Label                matlab.ui.control.Label
+        FeRatioEditField                matlab.ui.control.NumericEditField
+        TotalOxideLabel                 matlab.ui.control.Label
+        TotalOxideUncertaintyEditField  matlab.ui.control.NumericEditField
+        Label_3                         matlab.ui.control.Label
+        TotalOxideEditField             matlab.ui.control.NumericEditField
+        ISPanel                         matlab.ui.container.Panel
+        ggLabel_4                       matlab.ui.control.Label
+        ISUncertaintyEditField          matlab.ui.control.NumericEditField
+        Label_2                         matlab.ui.control.Label
+        AnalyteISDropDown               matlab.ui.control.DropDown
+        AnalyteISDropDownLabel          matlab.ui.control.Label
+        SourceISDropDown                matlab.ui.control.DropDown
+        SourceISDropDownLabel           matlab.ui.control.Label
+        ggLabel_3                       matlab.ui.control.Label
+        ISValueEditField                matlab.ui.control.NumericEditField
         ProceedtoResultsModuleButton    matlab.ui.control.Button
         CalibratorDropDown              matlab.ui.control.DropDown
         CalibratorDropDownLabel         matlab.ui.control.Label
@@ -231,45 +232,77 @@ end
                 ox_unc = NaN(n, 1);
             end
 
+                        % what each row uses
+            uses_total_oxides = internal_std == "Total Oxides";
+            uses_element      = internal_std ~= "" & ~uses_total_oxides;
+            value_from_other_calibrator = cellfun(@(v) ~isempty(v) && startsWith(string(v), "from"), mass_fraction);
+
+            % oxide of each row's internal standard element (Si29 -> SiO2, factor 2.1393).
+            % Elements without an oxide in the list keep factor 1, so they are shown as wt% of the element.
+            show_as_oxide = app.EnterISvaluesasoxidesCheckBox.Value;
+            oxides        = app.base.project.session.oxides;
+            oxide_name    = strings(n, 1);
+            factor        = ones(n, 1);
+            for k = find(uses_element)'
+                element  = regexprep(internal_std(k), '[^A-Za-z]', '');
+                list_row = find(oxides.element_names == element, 1);
+                if isempty(list_row)
+                    oxide_name(k) = element;
+                else
+                    oxide_name(k) = oxides.oxide_names(list_row);
+                    factor(k)     = oxides.conversion_factor_values(list_row);
+                end
+            end
+
+            % stored as µg/g of the element; with the checkbox they are shown as wt% of the oxide
+            if show_as_oxide
+                for k = find(uses_element)'
+                    if isnumeric(mass_fraction{k}) && ~isempty(mass_fraction{k})
+                        mass_fraction{k} = mass_fraction{k} * factor(k) / 1e4;
+                    end
+                end
+                mf_unc = mf_unc .* factor / 1e4;
+                unit   = '[wt% oxide]';
+            else
+                unit   = '[µg/g]';
+            end
+
             % empty cells instead of NaN
             oxide_cell  = num2cell(oxide_fraction); oxide_cell(isnan(oxide_fraction)) = {[]};
             fe_cell     = num2cell(fe_ratio);       fe_cell(isnan(fe_ratio))          = {[]};
             mf_unc_cell = num2cell(mf_unc);         mf_unc_cell(isnan(mf_unc))        = {[]};
             ox_unc_cell = num2cell(ox_unc);         ox_unc_cell(isnan(ox_unc))        = {[]};
 
-            % what each row uses
-            uses_total_oxides = internal_std == "Total Oxides";
-            uses_element      = internal_std ~= "" & ~uses_total_oxides;
-            value_from_other_calibrator = cellfun(@(v) ~isempty(v) && startsWith(string(v), "from"), mass_fraction);
-
-            data = [num2cell(spotNumbers), cellstr(spotnames), cellstr(internal_std), ...
+            data = [num2cell(spotNumbers), cellstr(spotnames), cellstr(internal_std), cellstr(oxide_name), ...
                 mass_fraction, mf_unc_cell, oxide_cell, ox_unc_cell, fe_cell];
-            colNames = {'#', 'Spotname', 'Internal standard', '[µg/g]', '± 1σ [µg/g]', ...
+            colNames = {'#', 'Spotname', 'Internal standard', 'Oxide', unit, ['± 1σ ' unit], ...
                 '% Total Oxides', '± 1σ [%]', 'FeO/(FeO + Fe2O3)'};
-            editable = [false false false true true true true true];
+            editable = [false false false false true true true true true];
 
             % orange: input missing, the spot will be skipped.
-            % Same checks as in calculate_matrix_mass_fractions (l. 686 to 700): change both together.
-            orange = false(n, 8);
+            % Same checks as in calculate_matrix_mass_fractions: change both together.
+            orange = false(n, 9);
             orange(:, 3) = internal_std == "";
-            orange(:, 4) = uses_element & cellfun(@isempty, mass_fraction);
-            orange(:, 6) = uses_total_oxides & isnan(oxide_fraction);
-            orange(:, 8) = uses_total_oxides & isnan(fe_ratio);
+            orange(:, 5) = uses_element & cellfun(@isempty, mass_fraction);
+            orange(:, 7) = uses_total_oxides & isnan(oxide_fraction);
+            orange(:, 9) = uses_total_oxides & isnan(fe_ratio);
 
             % grey: the column does not apply to this row; input there is ignored
-            grey = false(n, 8);
+            grey = false(n, 9);
             grey(:, 4) = ~uses_element;
-            grey(:, 5) = ~uses_element | value_from_other_calibrator;   % a value from another calibrator brings its own ±
-            grey(:, 6) = ~uses_total_oxides;
+            grey(:, 5) = ~uses_element;
+            grey(:, 6) = ~uses_element | value_from_other_calibrator;   % a value from another calibrator brings its own ±
             grey(:, 7) = ~uses_total_oxides;
             grey(:, 8) = ~uses_total_oxides;
+            grey(:, 9) = ~uses_total_oxides;
 
             % show only the columns that are in use
-            keep = true(1, 8);
-            keep([4 5])   = any(uses_element);
-            keep([6 7 8]) = any(uses_total_oxides);
+            keep = true(1, 9);
+            keep(4)       = show_as_oxide && any(uses_element);
+            keep([5 6])   = any(uses_element);
+            keep([7 8 9]) = any(uses_total_oxides);
             if ~show_unc
-                keep([5 7]) = false;
+                keep([6 8]) = false;
             end
 
             data     = data(:, keep);
@@ -3562,7 +3595,7 @@ end
                     app.fromCALListBox.Visible   = 'off';
                 end
 
-            elseif contains(colName, '% Total Oxides') || contains(colName, 'FeO/(FeO + Fe2O3)')
+            elseif contains(colName, '% Total Oxides') || contains(colName, 'FeO/(FeO + Fe2O3)') || strcmp(colName, 'Oxide')
 
                 app.AnalyteListBox.Visible = 'off';
                 app.fromCALListBox.Visible = 'off';
@@ -3595,7 +3628,7 @@ end
                 app.AnalyteListBox.Visible = 'off';
                 app.fromCALListBox.Visible = 'off';
 
-            elseif contains(colName, 'µg/g') && strcmp(app.selected_table, 'MatrixTable')
+            elseif (contains(colName, 'µg/g') || strcmp(colName, '[wt% oxide]')) && strcmp(app.selected_table, 'MatrixTable')
 
                 app.AnalyteListBox.Visible = 'off';
 
@@ -3907,6 +3940,9 @@ end
                 app.EnableinternalstandarduncertaintyMenu.Checked = 'off';
             end
 
+            app.EnterISvaluesasoxidesCheckBox.Value = isfield(app.base.project.session.config, 'internal_standard_as_oxide') && ...
+                logical(app.base.project.session.config.internal_standard_as_oxide);
+
             app.selected_table = 'MatrixTable';
 
             % Change "PRM" to "CAL" & "SRM" to "QCRM"-Backwards compatibility
@@ -4009,7 +4045,7 @@ end
 
             % "from <CAL>" (value taken from another calibrator) is only valid in the mass fraction column
             keep_reference = (ischar(newData) || isstring(newData)) && ...
-                startsWith(lower(string(newData)), 'from') && strcmp(column_name, '[µg/g]');
+                                startsWith(lower(string(newData)), 'from') && any(strcmp(column_name, {'[µg/g]', '[wt% oxide]'}));
 
             if ~keep_reference
                 if ischar(newData) || isstring(newData)
@@ -4035,6 +4071,13 @@ end
                     continue
                 end
 
+                % factor of this spot's internal standard element, for values entered as oxide wt%
+                element = regexprep(app.base.project.session.spot.internal_standard{b, c}(spot_idx), '[^A-Za-z]', '');
+                factor  = app.base.project.session.oxides.conversion_factor_values(app.base.project.session.oxides.element_names == element);
+                if isempty(factor)
+                    factor = 1;   % no oxide in the list: wt% of the element
+                end
+
                 switch column_name
                     case '[µg/g]'
                         value = newData;
@@ -4044,6 +4087,16 @@ end
                         app.base.project.session.spot.internal_standard_mass_fraction{b, c}{spot_idx} = value;
                     case '± 1σ [µg/g]'
                         app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{b, c}(spot_idx) = newData;
+                    case '[wt% oxide]'
+                        value = newData;
+                        if isnumeric(value) && isnan(value)
+                            value = [];   % [] means "not set" in this field
+                        elseif isnumeric(value)
+                            value = value * 1e4 / factor;   % stored as µg/g of the element
+                        end
+                        app.base.project.session.spot.internal_standard_mass_fraction{b, c}{spot_idx} = value;
+                    case '± 1σ [wt% oxide]'
+                        app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{b, c}(spot_idx) = newData * 1e4 / factor;
                     case '% Total Oxides'
                         app.base.project.session.spot.internal_standard_oxide_wt{b, c}(spot_idx) = newData;
                     case '± 1σ [%]'
@@ -4232,7 +4285,7 @@ end
             colName = app.StringCompareDropDown.Value;
 
             % "from <CAL>" (value taken from another calibrator) is only valid in the mass fraction columns
-            is_mass_fraction_column = any(strcmp(colName, {'[µg/g]', '[µg/g] (I.S.1)', '[µg/g] (I.S.2)'}));
+            is_mass_fraction_column = any(strcmp(colName, {'[µg/g]', '[wt% oxide]', '[µg/g] (I.S.1)', '[µg/g] (I.S.2)'}));
             keep_reference = (ischar(newData) || isstring(newData)) && ...
                 startsWith(lower(string(newData)), 'from') && is_mass_fraction_column;
 
@@ -4357,6 +4410,13 @@ end
                         continue
                     end
 
+                    % factor of this spot's internal standard element, for values entered as oxide wt%
+                    element = regexprep(app.base.project.session.spot.internal_standard{bracket_id, calibrator_index}(spot_idx), '[^A-Za-z]', '');
+                    factor  = app.base.project.session.oxides.conversion_factor_values(app.base.project.session.oxides.element_names == element);
+                    if isempty(factor)
+                        factor = 1;   % no oxide in the list: wt% of the element
+                    end
+
                     switch colName
                         case '[µg/g]'
                             value = newData;
@@ -4366,6 +4426,16 @@ end
                             app.base.project.session.spot.internal_standard_mass_fraction{bracket_id, calibrator_index}{spot_idx} = value;
                         case '± 1σ [µg/g]'
                             app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{bracket_id, calibrator_index}(spot_idx) = newData;
+                        case '[wt% oxide]'
+                            value = newData;
+                            if isnumeric(value) && isnan(value)
+                                value = [];   % [] means "not set" in this field
+                            elseif isnumeric(value)
+                                value = value * 1e4 / factor;   % stored as µg/g of the element
+                            end
+                            app.base.project.session.spot.internal_standard_mass_fraction{bracket_id, calibrator_index}{spot_idx} = value;
+                        case '± 1σ [wt% oxide]'
+                            app.base.project.session.spot.internal_standard_mass_fraction_uncertainty{bracket_id, calibrator_index}(spot_idx) = newData * 1e4 / factor;
                         case '% Total Oxides'
                             app.base.project.session.spot.internal_standard_oxide_wt{bracket_id, calibrator_index}(spot_idx) = newData;
                         case '± 1σ [%]'
@@ -5221,67 +5291,192 @@ end
             end
         end
 
-        % Menu selected function: ChangeTotalOxidesFolderMenu
-        function ChangeTotalOxidesFolderMenuSelected(app, event)
+        % Menu selected function: TotalOxideSettingsMenu
+        function TotalOxideSettingsMenuSelected(app, event)
+                       % Editor for the oxides of the Total Oxides calculation. It works on a copy of
+            % session.oxides; the session only changes when Apply is pressed.
+            % Only the elements measured in this session are shown, the others keep their settings.
 
+            oxides = app.base.project.session.oxides;
+            [default_list, default_isotopes] = default_oxides();
 
-            % Open folder selection dialog
-            selectedFolder = uigetdir('', 'Select Total Oxides Folder');
-
-            % Check if user selected a folder (not cancelled)
-            if selectedFolder == 0
-                return
+            % measured isotopes and their element (letters only, as in the calculation)
+            measured_names    = string(app.base.project.session.spot.bkgd_corrected_cps.Properties.VariableNames);
+            measured_elements = strings(size(measured_names));
+            for k = 1:numel(measured_names)
+                name                 = char(measured_names(k));
+                measured_elements(k) = name(isstrprop(name, 'alpha'));
             end
 
-            changes = check_changes(app, 'quantification');
-            if changes == false
-                return
+            % ---- window ----
+            fig  = uifigure('Name', 'Oxides for Total Oxides', 'Position', [200 150 900 620]);
+            grid = uigridlayout(fig, [5 4]);
+            grid.RowHeight   = {'1x', 22, 22, 36, 30};
+            grid.ColumnWidth = {200, '1x', 140, 140};
+
+            uit = uitable(grid);
+            uit.Layout.Row     = 1;
+            uit.Layout.Column  = [1 4];
+            uit.ColumnEditable = [false false false false false true true];
+            uit.ColumnWidth    = {65, 75, 60, 'auto', 110, 160, 170};
+            uit.SelectionType  = 'row';
+            uit.Multiselect    = 'off';
+            addStyle(uit, uistyle('HorizontalAlignment', 'center'))
+
+            isotope_label = uilabel(grid);
+            isotope_label.Layout.Row    = 2;
+            isotope_label.Layout.Column = 1;
+
+            isotope_dropdown = uidropdown(grid);
+            isotope_dropdown.Layout.Row    = 2;
+            isotope_dropdown.Layout.Column = 2;
+
+            hint = uilabel(grid);
+            hint.Layout.Row    = 3;
+            hint.Layout.Column = [1 4];
+
+            note = uilabel(grid, 'WordWrap', 'on', 'FontColor', [0.4 0.4 0.4], 'Text', ...
+                ['Include in Total Oxides: the element counts in the Total Oxides sum (internal standard "Total Oxides"). ' ...
+                 'Show as oxide in Results: the Results Module shows the element as oxide wt%.']);
+            note.Layout.Row    = 4;
+            note.Layout.Column = [1 4];
+
+            reset_button = uibutton(grid, 'Text', 'Reset to defaults');
+            reset_button.Layout.Row    = 5;
+            reset_button.Layout.Column = 1;
+
+            cancel_button = uibutton(grid, 'Text', 'Cancel');
+            cancel_button.Layout.Row    = 5;
+            cancel_button.Layout.Column = 3;
+
+            apply_button = uibutton(grid, 'Text', 'Apply');
+            apply_button.Layout.Row    = 5;
+            apply_button.Layout.Column = 4;
+
+            % every control only writes what happened into fig.UserData, the loop below handles it
+            uit.CellSelectionCallback         = @(~, ~) set(fig, 'UserData', "select");
+            isotope_dropdown.ValueChangedFcn  = @(~, ~) set(fig, 'UserData', "isotope");
+            reset_button.ButtonPushedFcn      = @(~, ~) set(fig, 'UserData', "reset");
+            cancel_button.ButtonPushedFcn     = @(~, ~) set(fig, 'UserData', "close");
+            apply_button.ButtonPushedFcn      = @(~, ~) set(fig, 'UserData', "apply");
+            fig.CloseRequestFcn               = @(~, ~) set(fig, 'UserData', "close");
+
+            action = "fill";
+            while true
+
+                if action == "close"
+                    delete(fig)
+                    return
+                end
+
+                if action == "reset"
+                    oxides = default_list;
+                end
+
+                % ---- fill the table with the measured elements of the copy ----
+                if action == "fill" || action == "reset"
+                    n_rows   = numel(oxides.element_names);
+                    measured = strings(n_rows, 1);
+                    for k = 1:n_rows
+                        isotopes_of_element = measured_names(measured_elements == oxides.element_names(k));
+                        if ~isempty(isotopes_of_element)
+                            measured(k) = strjoin(isotopes_of_element, ", ");
+                        end
+                    end
+
+                    % rows of oxides that are shown in the table
+                    shown_rows = find(measured ~= "");
+                    if isempty(shown_rows)
+                        shown_rows = (1:n_rows)';   % nothing measured: show the whole list
+                    end
+
+                    uit.Data = table(oxides.element_names(shown_rows), oxides.oxide_names(shown_rows), ...
+                        oxides.conversion_factor_values(shown_rows), measured(shown_rows), oxides.preferred_isotopes(shown_rows), ...
+                        oxides.include_in_total(shown_rows) == "Yes", oxides.considered_major(shown_rows) == "Yes", ...
+                        'VariableNames', {'Element', 'Oxide', 'Factor', 'Measured', 'Preferred isotope', ...
+                                          'Include in Total Oxides', 'Show as oxide in Results'});
+                    row = shown_rows(1);
+                    uit.Selection = 1;
+                end
+
+                % row is always the row in oxides, the table row is found with shown_rows
+                if action == "select" && ~isempty(uit.Selection)
+                    row = shown_rows(uit.Selection(1));
+                end
+
+                % ---- a preferred isotope was chosen ----
+                if action == "isotope"
+                    oxides.preferred_isotopes(row) = isotope_dropdown.Value;
+                    uit.Data.("Preferred isotope")(shown_rows == row) = isotope_dropdown.Value;
+                end
+
+                % ---- dropdown and hint for the selected row ----
+                if action == "fill" || action == "reset" || action == "select" || action == "isotope"
+                    element       = oxides.element_names(row);
+                    preferred     = oxides.preferred_isotopes(row);
+                    measured_here = measured_names(measured_elements == element);
+
+                    % all natural isotopes of the element, then measured names not in that list (e.g. S48)
+                    reference = strings(1, 0);
+                    reference_row = find(default_list.element_names == element, 1);
+                    if ~isempty(reference_row)
+                        reference = split(default_isotopes(reference_row), " ")';
+                    end
+                    options = [reference, setdiff(measured_here, reference, 'stable')];
+                    if preferred ~= "" && ~any(options == preferred)
+                        options(end+1) = preferred;   % from an old Oxides.csv
+                    end
+
+                    labels      = options;
+                    is_measured = ismember(options, measured_here);
+                    labels(is_measured) = labels(is_measured) + "  (measured)";
+
+                    isotope_label.Text         = "Preferred isotope for " + element + ":";
+                    isotope_dropdown.Items     = ["none (first measured)", labels];
+                    isotope_dropdown.ItemsData = ["", options];
+                    isotope_dropdown.Value     = preferred;
+
+                    if isempty(measured_here)
+                        hint.Text = element + " was not measured.";
+                    elseif any(measured_here == preferred)
+                        hint.Text = preferred + " is used. The preferred isotope only matters when several isotopes of " + element + " were measured.";
+                    else
+                        hint.Text = measured_here(1) + " (first measured) is used.";
+                    end
+                end
+
+                % ---- write the copy into the session ----
+                if action == "apply"
+                    include = uit.Data.("Include in Total Oxides");
+                    show    = uit.Data.("Show as oxide in Results");
+                    oxides.include_in_total(shown_rows(include))  = "Yes";
+                    oxides.include_in_total(shown_rows(~include)) = "No";
+                    oxides.considered_major(shown_rows(show))     = "Yes";
+                    oxides.considered_major(shown_rows(~show))    = "No";
+
+                    if isequal(oxides, app.base.project.session.oxides)
+                        delete(fig)
+                        return
+                    end
+
+                    changes = check_changes(app, 'quantification', fig);
+                    if changes
+                        app.editstatus = true;
+                        app.base.project.session.oxides = oxides;
+                        update_quantification_module_GUI(app)
+                        delete(fig)
+                        return
+                    end
+                end
+
+                % wait for the next action
+                fig.UserData = "";
+                waitfor(fig, 'UserData')
+                if ~isvalid(fig)
+                    return
+                end
+                action = fig.UserData;
             end
-            app.editstatus = true;
-
-
-            % Store the selected folder path (adjust property name as needed)
-            app.base.project.session.config.total_oxides_path = selectedFolder;
-
-            % Call your existing function
-            get_oxides_from_file(app)
-
-            update_quantification_module_GUI(app)
-        end
-
-        % Menu selected function: ShowOxidesthatwillbeusedMenu
-        function ShowOxidesthatwillbeusedMenuSelected(app, event)
- % only display Oxides.csv, the session keeps the oxides the last quantification used
-            try
-                oxide_path = fullfile(app.base.project.session.config.total_oxides_path, 'Oxides.csv');
-                raw        = readtable(oxide_path, detectImportOptions(oxide_path));
-            catch ME
-                DisplayError(ME, 'Show oxides that will be used');
-                uialert(app.UIFigure, ['Oxides.csv could not be read. Check the Total Oxides folder in the Settings menu. Details: ' ME.message], ...
-                    'Oxides Not Found', 'Icon', 'error');
-                return
-            end
-
-            fig = uifigure('Name', "Oxides to be used for quantification from: " + app.base.project.session.config.total_oxides_path, 'Position', [200, 200, 800, 600]);
-            uit = uitable(fig);
-
-            element_names      = string(raw{:, 1});
-            oxide_names        = string(raw{:, 2});
-            conv_factors       = double(raw{:, 3});
-            preferred_isotopes = string(raw{:, 4});
-            considered_major   = string(raw{:, 5});
-
-            tabledata = table(element_names, oxide_names, conv_factors, preferred_isotopes, considered_major, ...
-                'VariableNames', {'Element', 'Oxide', 'ConversionFactor', 'PreferredIsotope', 'IsMajor'});
-
-            uit.Data            = tabledata;
-            uit.Position        = [20 20 760 560];
-            uit.ColumnEditable  = false;
-
-            style = uistyle('HorizontalAlignment', 'center');
-            addStyle(uit, style);
-
-
         end
 
         % Menu selected function: PropagateuncertaintiesMenu
@@ -5330,6 +5525,15 @@ end
             end
 
         end
+
+        % Value changed function: EnterISvaluesasoxidesCheckBox
+        function EnterISvaluesasoxidesCheckBoxValueChanged(app, event)
+                 % only changes how the internal standard values are shown and entered, the stored µg/g stay,
+            % so nothing is reset
+            app.base.project.session.config.internal_standard_as_oxide = app.EnterISvaluesasoxidesCheckBox.Value;
+            update_quantification_module_GUI(app)
+            
+        end
     end
 
     % Component initialization
@@ -5358,15 +5562,10 @@ end
             app.SettingsMenu = uimenu(app.UIFigure);
             app.SettingsMenu.Text = 'Settings';
 
-            % Create ChangeTotalOxidesFolderMenu
-            app.ChangeTotalOxidesFolderMenu = uimenu(app.SettingsMenu);
-            app.ChangeTotalOxidesFolderMenu.MenuSelectedFcn = createCallbackFcn(app, @ChangeTotalOxidesFolderMenuSelected, true);
-            app.ChangeTotalOxidesFolderMenu.Text = 'Change Total Oxides Folder';
-
-            % Create ShowOxidesthatwillbeusedMenu
-            app.ShowOxidesthatwillbeusedMenu = uimenu(app.SettingsMenu);
-            app.ShowOxidesthatwillbeusedMenu.MenuSelectedFcn = createCallbackFcn(app, @ShowOxidesthatwillbeusedMenuSelected, true);
-            app.ShowOxidesthatwillbeusedMenu.Text = 'Show Oxides that will be used';
+            % Create TotalOxideSettingsMenu
+            app.TotalOxideSettingsMenu = uimenu(app.SettingsMenu);
+            app.TotalOxideSettingsMenu.MenuSelectedFcn = createCallbackFcn(app, @TotalOxideSettingsMenuSelected, true);
+            app.TotalOxideSettingsMenu.Text = 'Total Oxide Settings';
 
             % Create PropagateuncertaintiesMenu
             app.PropagateuncertaintiesMenu = uimenu(app.SettingsMenu);
@@ -5599,6 +5798,264 @@ end
             app.ApplytoselectedspotsButton.Position = [276 4 165 40];
             app.ApplytoselectedspotsButton.Text = 'Apply to selected spots';
 
+            % Create Tab
+            app.Tab = uitab(app.TabGroup2);
+            app.Tab.Title = 'Tab';
+
+            % Create ISPanel
+            app.ISPanel = uipanel(app.Tab);
+            app.ISPanel.BorderType = 'none';
+            app.ISPanel.Position = [51 413 409 91];
+
+            % Create ISValueEditField
+            app.ISValueEditField = uieditfield(app.ISPanel, 'numeric');
+            app.ISValueEditField.LowerLimitInclusive = 'off';
+            app.ISValueEditField.Limits = [0 Inf];
+            app.ISValueEditField.Position = [194 29 103 22];
+            app.ISValueEditField.Value = 42;
+
+            % Create ggLabel_3
+            app.ggLabel_3 = uilabel(app.ISPanel);
+            app.ggLabel_3.Position = [232 6 29 22];
+            app.ggLabel_3.Text = 'µg/g';
+
+            % Create SourceISDropDownLabel
+            app.SourceISDropDownLabel = uilabel(app.ISPanel);
+            app.SourceISDropDownLabel.HorizontalAlignment = 'right';
+            app.SourceISDropDownLabel.Position = [17 58 65 22];
+            app.SourceISDropDownLabel.Text = 'Source I.S.';
+
+            % Create SourceISDropDown
+            app.SourceISDropDown = uidropdown(app.ISPanel);
+            app.SourceISDropDown.Items = {};
+            app.SourceISDropDown.Position = [96 58 235 22];
+            app.SourceISDropDown.Value = {};
+
+            % Create AnalyteISDropDownLabel
+            app.AnalyteISDropDownLabel = uilabel(app.ISPanel);
+            app.AnalyteISDropDownLabel.HorizontalAlignment = 'right';
+            app.AnalyteISDropDownLabel.Position = [10 29 72 22];
+            app.AnalyteISDropDownLabel.Text = 'Analyte I.S.';
+
+            % Create AnalyteISDropDown
+            app.AnalyteISDropDown = uidropdown(app.ISPanel);
+            app.AnalyteISDropDown.Items = {};
+            app.AnalyteISDropDown.Position = [96 29 89 22];
+            app.AnalyteISDropDown.Value = {};
+
+            % Create Label_2
+            app.Label_2 = uilabel(app.ISPanel);
+            app.Label_2.HorizontalAlignment = 'right';
+            app.Label_2.Position = [318 28 15 22];
+            app.Label_2.Text = '±';
+
+            % Create ISUncertaintyEditField
+            app.ISUncertaintyEditField = uieditfield(app.ISPanel, 'numeric');
+            app.ISUncertaintyEditField.Limits = [0 Inf];
+            app.ISUncertaintyEditField.Position = [336 28 70 22];
+
+            % Create ggLabel_4
+            app.ggLabel_4 = uilabel(app.ISPanel);
+            app.ggLabel_4.Position = [357 6 29 22];
+            app.ggLabel_4.Text = 'µg/g';
+
+            % Create TotalOxidesPanel
+            app.TotalOxidesPanel = uipanel(app.Tab);
+            app.TotalOxidesPanel.BorderType = 'none';
+            app.TotalOxidesPanel.Position = [29 275 416 81];
+
+            % Create TotalOxideEditField
+            app.TotalOxideEditField = uieditfield(app.TotalOxidesPanel, 'numeric');
+            app.TotalOxideEditField.LowerLimitInclusive = 'off';
+            app.TotalOxideEditField.Limits = [0 100];
+            app.TotalOxideEditField.Position = [96 47 103 22];
+            app.TotalOxideEditField.Value = 42;
+
+            % Create Label_3
+            app.Label_3 = uilabel(app.TotalOxidesPanel);
+            app.Label_3.HorizontalAlignment = 'right';
+            app.Label_3.Position = [220 46 15 22];
+            app.Label_3.Text = '±';
+
+            % Create TotalOxideUncertaintyEditField
+            app.TotalOxideUncertaintyEditField = uieditfield(app.TotalOxidesPanel, 'numeric');
+            app.TotalOxideUncertaintyEditField.Limits = [0 Inf];
+            app.TotalOxideUncertaintyEditField.Position = [238 46 70 22];
+
+            % Create TotalOxideLabel
+            app.TotalOxideLabel = uilabel(app.TotalOxidesPanel);
+            app.TotalOxideLabel.Position = [17 47 79 22];
+            app.TotalOxideLabel.Text = '% Total Oxide';
+
+            % Create FeRatioEditField
+            app.FeRatioEditField = uieditfield(app.TotalOxidesPanel, 'numeric');
+            app.FeRatioEditField.LowerLimitInclusive = 'off';
+            app.FeRatioEditField.Limits = [0 1];
+            app.FeRatioEditField.Position = [132 12 103 22];
+            app.FeRatioEditField.Value = 1;
+
+            % Create FeOFeOFe2O3Label
+            app.FeOFeOFe2O3Label = uilabel(app.TotalOxidesPanel);
+            app.FeOFeOFe2O3Label.Position = [16 12 107 22];
+            app.FeOFeOFe2O3Label.Text = 'FeO/(FeO+Fe2O3)';
+
+            % Create TwoISPanel
+            app.TwoISPanel = uipanel(app.Tab);
+            app.TwoISPanel.BorderType = 'none';
+            app.TwoISPanel.Position = [418 322 416 91];
+
+            % Create TwoISValueEditField
+            app.TwoISValueEditField = uieditfield(app.TwoISPanel, 'numeric');
+            app.TwoISValueEditField.LowerLimitInclusive = 'off';
+            app.TwoISValueEditField.Limits = [0 Inf];
+            app.TwoISValueEditField.Position = [194 29 103 22];
+            app.TwoISValueEditField.Value = 42;
+
+            % Create ggLabel_2
+            app.ggLabel_2 = uilabel(app.TwoISPanel);
+            app.ggLabel_2.Position = [232 6 29 22];
+            app.ggLabel_2.Text = 'µg/g';
+
+            % Create SourceIS2Label
+            app.SourceIS2Label = uilabel(app.TwoISPanel);
+            app.SourceIS2Label.HorizontalAlignment = 'right';
+            app.SourceIS2Label.Position = [10 58 72 22];
+            app.SourceIS2Label.Text = 'Source I.S.2';
+
+            % Create SourceIS2DropDown
+            app.SourceIS2DropDown = uidropdown(app.TwoISPanel);
+            app.SourceIS2DropDown.Items = {};
+            app.SourceIS2DropDown.Position = [96 58 235 22];
+            app.SourceIS2DropDown.Value = {};
+
+            % Create AnalyteIS2DropDownLabel
+            app.AnalyteIS2DropDownLabel = uilabel(app.TwoISPanel);
+            app.AnalyteIS2DropDownLabel.HorizontalAlignment = 'right';
+            app.AnalyteIS2DropDownLabel.Position = [10 29 72 22];
+            app.AnalyteIS2DropDownLabel.Text = 'Analyte I.S.2';
+
+            % Create AnalyteIS2DropDown
+            app.AnalyteIS2DropDown = uidropdown(app.TwoISPanel);
+            app.AnalyteIS2DropDown.Items = {};
+            app.AnalyteIS2DropDown.Position = [96 29 89 22];
+            app.AnalyteIS2DropDown.Value = {};
+
+            % Create Label
+            app.Label = uilabel(app.TwoISPanel);
+            app.Label.HorizontalAlignment = 'right';
+            app.Label.Position = [318 28 15 22];
+            app.Label.Text = '±';
+
+            % Create TwoISUncertaintyEditField
+            app.TwoISUncertaintyEditField = uieditfield(app.TwoISPanel, 'numeric');
+            app.TwoISUncertaintyEditField.Limits = [0 Inf];
+            app.TwoISUncertaintyEditField.Position = [336 28 70 22];
+
+            % Create ggLabel
+            app.ggLabel = uilabel(app.TwoISPanel);
+            app.ggLabel.Position = [357 6 29 22];
+            app.ggLabel.Text = 'µg/g';
+
+            % Create RatioPanel
+            app.RatioPanel = uipanel(app.Tab);
+            app.RatioPanel.BorderType = 'none';
+            app.RatioPanel.Position = [414 186 416 91];
+
+            % Create RatioValueEditField
+            app.RatioValueEditField = uieditfield(app.RatioPanel, 'numeric');
+            app.RatioValueEditField.LowerLimitInclusive = 'off';
+            app.RatioValueEditField.Limits = [0 Inf];
+            app.RatioValueEditField.Position = [106 13 89 22];
+            app.RatioValueEditField.Value = 42;
+
+            % Create RatiooftwoelementmassfractionsintheinclusionLabel
+            app.RatiooftwoelementmassfractionsintheinclusionLabel = uilabel(app.RatioPanel);
+            app.RatiooftwoelementmassfractionsintheinclusionLabel.HorizontalAlignment = 'center';
+            app.RatiooftwoelementmassfractionsintheinclusionLabel.WordWrap = 'on';
+            app.RatiooftwoelementmassfractionsintheinclusionLabel.Position = [313 11 93 64];
+            app.RatiooftwoelementmassfractionsintheinclusionLabel.Text = 'Ratio of two element mass fractions in the inclusion';
+
+            % Create RatioabDropDownLabel
+            app.RatioabDropDownLabel = uilabel(app.RatioPanel);
+            app.RatioabDropDownLabel.HorizontalAlignment = 'right';
+            app.RatioabDropDownLabel.Position = [38 43 54 22];
+            app.RatioabDropDownLabel.Text = 'Ratio a/b';
+
+            % Create RatioaDropDown
+            app.RatioaDropDown = uidropdown(app.RatioPanel);
+            app.RatioaDropDown.Items = {};
+            app.RatioaDropDown.Position = [106 43 89 22];
+            app.RatioaDropDown.Value = {};
+
+            % Create EditField_4Label
+            app.EditField_4Label = uilabel(app.RatioPanel);
+            app.EditField_4Label.HorizontalAlignment = 'right';
+            app.EditField_4Label.Position = [205 11 15 22];
+            app.EditField_4Label.Text = '±';
+
+            % Create RatioUncertaintyEditField
+            app.RatioUncertaintyEditField = uieditfield(app.RatioPanel, 'numeric');
+            app.RatioUncertaintyEditField.Limits = [0 Inf];
+            app.RatioUncertaintyEditField.Position = [223 11 70 22];
+
+            % Create RatiobDropDown
+            app.RatiobDropDown = uidropdown(app.RatioPanel);
+            app.RatiobDropDown.Items = {};
+            app.RatiobDropDown.Position = [204 43 89 22];
+            app.RatiobDropDown.Value = {};
+
+            % Create RatioabDropDownLabel_2
+            app.RatioabDropDownLabel_2 = uilabel(app.RatioPanel);
+            app.RatioabDropDownLabel_2.HorizontalAlignment = 'right';
+            app.RatioabDropDownLabel_2.Position = [27 11 66 22];
+            app.RatioabDropDownLabel_2.Text = 'Ratio value';
+
+            % Create aLabel
+            app.aLabel = uilabel(app.RatioPanel);
+            app.aLabel.HorizontalAlignment = 'center';
+            app.aLabel.Position = [138 67 25 22];
+            app.aLabel.Text = 'a';
+
+            % Create bLabel
+            app.bLabel = uilabel(app.RatioPanel);
+            app.bLabel.HorizontalAlignment = 'center';
+            app.bLabel.Position = [237 65 25 22];
+            app.bLabel.Text = 'b';
+
+            % Create XPanel
+            app.XPanel = uipanel(app.Tab);
+            app.XPanel.BorderType = 'none';
+            app.XPanel.Position = [428 51 416 91];
+
+            % Create xValueEditField
+            app.xValueEditField = uieditfield(app.XPanel, 'numeric');
+            app.xValueEditField.LowerLimitInclusive = 'off';
+            app.xValueEditField.Limits = [0 1];
+            app.xValueEditField.Position = [106 58 89 22];
+            app.xValueEditField.Value = 0.5;
+
+            % Create EditField_4Label_2
+            app.EditField_4Label_2 = uilabel(app.XPanel);
+            app.EditField_4Label_2.HorizontalAlignment = 'right';
+            app.EditField_4Label_2.Position = [205 56 15 22];
+            app.EditField_4Label_2.Text = '±';
+
+            % Create xUncertaintyEditField
+            app.xUncertaintyEditField = uieditfield(app.XPanel, 'numeric');
+            app.xUncertaintyEditField.Position = [223 56 70 22];
+
+            % Create xDropDownLabel
+            app.xDropDownLabel = uilabel(app.XPanel);
+            app.xDropDownLabel.HorizontalAlignment = 'right';
+            app.xDropDownLabel.Position = [40 56 53 22];
+            app.xDropDownLabel.Text = 'x (0 to 1)';
+
+            % Create EnterISvaluesasoxidesCheckBox
+            app.EnterISvaluesasoxidesCheckBox = uicheckbox(app.InternalStandardizationTab);
+            app.EnterISvaluesasoxidesCheckBox.ValueChangedFcn = createCallbackFcn(app, @EnterISvaluesasoxidesCheckBoxValueChanged, true);
+            app.EnterISvaluesasoxidesCheckBox.Text = 'Enter I.S. values as oxides';
+            app.EnterISvaluesasoxidesCheckBox.Position = [705 632 164 25];
+
             % Create MatrixSensitivityFactorMSFTab
             app.MatrixSensitivityFactorMSFTab = uitab(app.TabGroup);
             app.MatrixSensitivityFactorMSFTab.Title = 'Matrix Sensitivity Factor (MSF)';
@@ -5715,254 +6172,6 @@ end
             app.ResultsButton.Layout.Row = 1;
             app.ResultsButton.Layout.Column = 6;
             app.ResultsButton.Text = 'Results';
-
-            % Create TwoISPanel
-            app.TwoISPanel = uipanel(app.UIFigure);
-            app.TwoISPanel.BorderType = 'none';
-            app.TwoISPanel.Position = [972 108 416 91];
-
-            % Create TwoISValueEditField
-            app.TwoISValueEditField = uieditfield(app.TwoISPanel, 'numeric');
-            app.TwoISValueEditField.LowerLimitInclusive = 'off';
-            app.TwoISValueEditField.Limits = [0 Inf];
-            app.TwoISValueEditField.Position = [194 29 103 22];
-            app.TwoISValueEditField.Value = 42;
-
-            % Create ggLabel_2
-            app.ggLabel_2 = uilabel(app.TwoISPanel);
-            app.ggLabel_2.Position = [232 6 29 22];
-            app.ggLabel_2.Text = 'µg/g';
-
-            % Create SourceIS2Label
-            app.SourceIS2Label = uilabel(app.TwoISPanel);
-            app.SourceIS2Label.HorizontalAlignment = 'right';
-            app.SourceIS2Label.Position = [10 58 72 22];
-            app.SourceIS2Label.Text = 'Source I.S.2';
-
-            % Create SourceIS2DropDown
-            app.SourceIS2DropDown = uidropdown(app.TwoISPanel);
-            app.SourceIS2DropDown.Items = {};
-            app.SourceIS2DropDown.Position = [96 58 235 22];
-            app.SourceIS2DropDown.Value = {};
-
-            % Create AnalyteIS2DropDownLabel
-            app.AnalyteIS2DropDownLabel = uilabel(app.TwoISPanel);
-            app.AnalyteIS2DropDownLabel.HorizontalAlignment = 'right';
-            app.AnalyteIS2DropDownLabel.Position = [10 29 72 22];
-            app.AnalyteIS2DropDownLabel.Text = 'Analyte I.S.2';
-
-            % Create AnalyteIS2DropDown
-            app.AnalyteIS2DropDown = uidropdown(app.TwoISPanel);
-            app.AnalyteIS2DropDown.Items = {};
-            app.AnalyteIS2DropDown.Position = [96 29 89 22];
-            app.AnalyteIS2DropDown.Value = {};
-
-            % Create Label
-            app.Label = uilabel(app.TwoISPanel);
-            app.Label.HorizontalAlignment = 'right';
-            app.Label.Position = [318 28 15 22];
-            app.Label.Text = '±';
-
-            % Create TwoISUncertaintyEditField
-            app.TwoISUncertaintyEditField = uieditfield(app.TwoISPanel, 'numeric');
-            app.TwoISUncertaintyEditField.Limits = [0 Inf];
-            app.TwoISUncertaintyEditField.Position = [336 28 70 22];
-
-            % Create ggLabel
-            app.ggLabel = uilabel(app.TwoISPanel);
-            app.ggLabel.Position = [357 6 29 22];
-            app.ggLabel.Text = 'µg/g';
-
-            % Create RatioPanel
-            app.RatioPanel = uipanel(app.UIFigure);
-            app.RatioPanel.BorderType = 'none';
-            app.RatioPanel.Position = [968 -28 416 91];
-
-            % Create RatioValueEditField
-            app.RatioValueEditField = uieditfield(app.RatioPanel, 'numeric');
-            app.RatioValueEditField.LowerLimitInclusive = 'off';
-            app.RatioValueEditField.Limits = [0 Inf];
-            app.RatioValueEditField.Position = [106 13 89 22];
-            app.RatioValueEditField.Value = 42;
-
-            % Create RatiooftwoelementmassfractionsintheinclusionLabel
-            app.RatiooftwoelementmassfractionsintheinclusionLabel = uilabel(app.RatioPanel);
-            app.RatiooftwoelementmassfractionsintheinclusionLabel.HorizontalAlignment = 'center';
-            app.RatiooftwoelementmassfractionsintheinclusionLabel.WordWrap = 'on';
-            app.RatiooftwoelementmassfractionsintheinclusionLabel.Position = [313 11 93 64];
-            app.RatiooftwoelementmassfractionsintheinclusionLabel.Text = 'Ratio of two element mass fractions in the inclusion';
-
-            % Create RatioabDropDownLabel
-            app.RatioabDropDownLabel = uilabel(app.RatioPanel);
-            app.RatioabDropDownLabel.HorizontalAlignment = 'right';
-            app.RatioabDropDownLabel.Position = [38 43 54 22];
-            app.RatioabDropDownLabel.Text = 'Ratio a/b';
-
-            % Create RatioaDropDown
-            app.RatioaDropDown = uidropdown(app.RatioPanel);
-            app.RatioaDropDown.Items = {};
-            app.RatioaDropDown.Position = [106 43 89 22];
-            app.RatioaDropDown.Value = {};
-
-            % Create EditField_4Label
-            app.EditField_4Label = uilabel(app.RatioPanel);
-            app.EditField_4Label.HorizontalAlignment = 'right';
-            app.EditField_4Label.Position = [205 11 15 22];
-            app.EditField_4Label.Text = '±';
-
-            % Create RatioUncertaintyEditField
-            app.RatioUncertaintyEditField = uieditfield(app.RatioPanel, 'numeric');
-            app.RatioUncertaintyEditField.Limits = [0 Inf];
-            app.RatioUncertaintyEditField.Position = [223 11 70 22];
-
-            % Create RatiobDropDown
-            app.RatiobDropDown = uidropdown(app.RatioPanel);
-            app.RatiobDropDown.Items = {};
-            app.RatiobDropDown.Position = [204 43 89 22];
-            app.RatiobDropDown.Value = {};
-
-            % Create RatioabDropDownLabel_2
-            app.RatioabDropDownLabel_2 = uilabel(app.RatioPanel);
-            app.RatioabDropDownLabel_2.HorizontalAlignment = 'right';
-            app.RatioabDropDownLabel_2.Position = [27 11 66 22];
-            app.RatioabDropDownLabel_2.Text = 'Ratio value';
-
-            % Create aLabel
-            app.aLabel = uilabel(app.RatioPanel);
-            app.aLabel.HorizontalAlignment = 'center';
-            app.aLabel.Position = [138 67 25 22];
-            app.aLabel.Text = 'a';
-
-            % Create bLabel
-            app.bLabel = uilabel(app.RatioPanel);
-            app.bLabel.HorizontalAlignment = 'center';
-            app.bLabel.Position = [237 65 25 22];
-            app.bLabel.Text = 'b';
-
-            % Create XPanel
-            app.XPanel = uipanel(app.UIFigure);
-            app.XPanel.BorderType = 'none';
-            app.XPanel.Position = [982 -163 416 91];
-
-            % Create xValueEditField
-            app.xValueEditField = uieditfield(app.XPanel, 'numeric');
-            app.xValueEditField.LowerLimitInclusive = 'off';
-            app.xValueEditField.Limits = [0 1];
-            app.xValueEditField.Position = [106 58 89 22];
-            app.xValueEditField.Value = 0.5;
-
-            % Create EditField_4Label_2
-            app.EditField_4Label_2 = uilabel(app.XPanel);
-            app.EditField_4Label_2.HorizontalAlignment = 'right';
-            app.EditField_4Label_2.Position = [205 56 15 22];
-            app.EditField_4Label_2.Text = '±';
-
-            % Create xUncertaintyEditField
-            app.xUncertaintyEditField = uieditfield(app.XPanel, 'numeric');
-            app.xUncertaintyEditField.Position = [223 56 70 22];
-
-            % Create xDropDownLabel
-            app.xDropDownLabel = uilabel(app.XPanel);
-            app.xDropDownLabel.HorizontalAlignment = 'right';
-            app.xDropDownLabel.Position = [40 56 53 22];
-            app.xDropDownLabel.Text = 'x (0 to 1)';
-
-            % Create ISPanel
-            app.ISPanel = uipanel(app.UIFigure);
-            app.ISPanel.BorderType = 'none';
-            app.ISPanel.Position = [-489 122 409 91];
-
-            % Create ISValueEditField
-            app.ISValueEditField = uieditfield(app.ISPanel, 'numeric');
-            app.ISValueEditField.LowerLimitInclusive = 'off';
-            app.ISValueEditField.Limits = [0 Inf];
-            app.ISValueEditField.Position = [194 29 103 22];
-            app.ISValueEditField.Value = 42;
-
-            % Create ggLabel_3
-            app.ggLabel_3 = uilabel(app.ISPanel);
-            app.ggLabel_3.Position = [232 6 29 22];
-            app.ggLabel_3.Text = 'µg/g';
-
-            % Create SourceISDropDownLabel
-            app.SourceISDropDownLabel = uilabel(app.ISPanel);
-            app.SourceISDropDownLabel.HorizontalAlignment = 'right';
-            app.SourceISDropDownLabel.Position = [17 58 65 22];
-            app.SourceISDropDownLabel.Text = 'Source I.S.';
-
-            % Create SourceISDropDown
-            app.SourceISDropDown = uidropdown(app.ISPanel);
-            app.SourceISDropDown.Items = {};
-            app.SourceISDropDown.Position = [96 58 235 22];
-            app.SourceISDropDown.Value = {};
-
-            % Create AnalyteISDropDownLabel
-            app.AnalyteISDropDownLabel = uilabel(app.ISPanel);
-            app.AnalyteISDropDownLabel.HorizontalAlignment = 'right';
-            app.AnalyteISDropDownLabel.Position = [10 29 72 22];
-            app.AnalyteISDropDownLabel.Text = 'Analyte I.S.';
-
-            % Create AnalyteISDropDown
-            app.AnalyteISDropDown = uidropdown(app.ISPanel);
-            app.AnalyteISDropDown.Items = {};
-            app.AnalyteISDropDown.Position = [96 29 89 22];
-            app.AnalyteISDropDown.Value = {};
-
-            % Create Label_2
-            app.Label_2 = uilabel(app.ISPanel);
-            app.Label_2.HorizontalAlignment = 'right';
-            app.Label_2.Position = [318 28 15 22];
-            app.Label_2.Text = '±';
-
-            % Create ISUncertaintyEditField
-            app.ISUncertaintyEditField = uieditfield(app.ISPanel, 'numeric');
-            app.ISUncertaintyEditField.Limits = [0 Inf];
-            app.ISUncertaintyEditField.Position = [336 28 70 22];
-
-            % Create ggLabel_4
-            app.ggLabel_4 = uilabel(app.ISPanel);
-            app.ggLabel_4.Position = [357 6 29 22];
-            app.ggLabel_4.Text = 'µg/g';
-
-            % Create TotalOxidesPanel
-            app.TotalOxidesPanel = uipanel(app.UIFigure);
-            app.TotalOxidesPanel.BorderType = 'none';
-            app.TotalOxidesPanel.Position = [-511 -16 416 81];
-
-            % Create TotalOxideEditField
-            app.TotalOxideEditField = uieditfield(app.TotalOxidesPanel, 'numeric');
-            app.TotalOxideEditField.LowerLimitInclusive = 'off';
-            app.TotalOxideEditField.Limits = [0 100];
-            app.TotalOxideEditField.Position = [96 47 103 22];
-            app.TotalOxideEditField.Value = 42;
-
-            % Create Label_3
-            app.Label_3 = uilabel(app.TotalOxidesPanel);
-            app.Label_3.HorizontalAlignment = 'right';
-            app.Label_3.Position = [220 46 15 22];
-            app.Label_3.Text = '±';
-
-            % Create TotalOxideUncertaintyEditField
-            app.TotalOxideUncertaintyEditField = uieditfield(app.TotalOxidesPanel, 'numeric');
-            app.TotalOxideUncertaintyEditField.Limits = [0 Inf];
-            app.TotalOxideUncertaintyEditField.Position = [238 46 70 22];
-
-            % Create TotalOxideLabel
-            app.TotalOxideLabel = uilabel(app.TotalOxidesPanel);
-            app.TotalOxideLabel.Position = [17 47 79 22];
-            app.TotalOxideLabel.Text = '% Total Oxide';
-
-            % Create FeRatioEditField
-            app.FeRatioEditField = uieditfield(app.TotalOxidesPanel, 'numeric');
-            app.FeRatioEditField.LowerLimitInclusive = 'off';
-            app.FeRatioEditField.Limits = [0 1];
-            app.FeRatioEditField.Position = [132 12 103 22];
-            app.FeRatioEditField.Value = 1;
-
-            % Create FeOFeOFe2O3Label
-            app.FeOFeOFe2O3Label = uilabel(app.TotalOxidesPanel);
-            app.FeOFeOFe2O3Label.Position = [16 12 107 22];
-            app.FeOFeOFe2O3Label.Text = 'FeO/(FeO+Fe2O3)';
 
             % Show the figure after all components are created
             app.UIFigure.Visible = 'on';

@@ -1,4 +1,4 @@
-% GENERATED from ICP_Base.mlapp on 2026-11-27 13:58 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
+% GENERATED from ICP_Base.mlapp on 2026-11-27 17:08 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
 classdef ICP_Base_readable < matlab.apps.AppBase
 
     % Properties that correspond to app components
@@ -69,7 +69,6 @@ classdef ICP_Base_readable < matlab.apps.AppBase
 
         default_plotstyle_path
         default_RM_path
-        default_oxides_path
         default_VisModule_path
 
         basepath string = ""
@@ -396,7 +395,9 @@ classdef ICP_Base_readable < matlab.apps.AppBase
                             for k = 1:numel(c)
                                 v = c{k};
                                 if ischar(v) || isstring(v)
-                                    result(k) = string(v);
+                                    text = string(v);              % a char matrix or string array gives several lines
+                                    text(ismissing(text)) = "";
+                                    result(k) = strjoin(text(:)', " ");
                                 end
                             end
                             c = result;
@@ -468,8 +469,10 @@ classdef ICP_Base_readable < matlab.apps.AppBase
                             inner = outer{k};
                             result = strings(size(inner));
                             for j = 1:numel(inner)
-                                if ~isempty(inner{j})
-                                    result(j) = string(inner{j});
+                                                              if ~isempty(inner{j})
+                                    text = string(inner{j});       % several lines in one cell are joined into one name
+                                    text(ismissing(text)) = "";
+                                    result(j) = strjoin(text(:)', " ");
                                 end
                             end
                             outer{k} = result;
@@ -538,10 +541,12 @@ classdef ICP_Base_readable < matlab.apps.AppBase
             if ischar(firstVal)
                 result = strings(size(c));
                 for i = 1:numel(c)
-                    if isempty(c{i})
+                                  if isempty(c{i})
                         result(i) = "";
                     else
-                        result(i) = string(c{i});
+                        text = string(c{i});               % a char matrix or string array gives several lines
+                        text(ismissing(text)) = "";
+                        result(i) = strjoin(text(:)', " ");
                     end
                 end
                 c = result;
@@ -1974,7 +1979,7 @@ classdef ICP_Base_readable < matlab.apps.AppBase
                         disp(app.installpath)
                         disp('')
 
-                        if not(exist(fullfile(app.installpath,'Total_Oxide_Calculations','Oxides.csv'),'file')) % this is shit and needs to be changed
+                        if not(exist(fullfile(app.installpath, 'RM_Files'), 'dir'))   % RM_Files is installed next to the app
                             answer = uiconfirm(app.UIFigure,{'Application directory not found - Select ICP-Base directory'},'Select directory','Options',"OK",'Icon','warning');
                             app.installpath=uigetdir(pwd,'select application directory');
                         end
@@ -2170,39 +2175,6 @@ classdef ICP_Base_readable < matlab.apps.AppBase
                 disp( app.default_RM_path)
             end
             % -------------------------------------------------------------
-
-
-            % -------------------------------------------------------------
-            % Total_Oxide_Calculations INITIALIZATION
-            % -------------------------------------------------------------
-
-            source_oxide = fullfile(app.installpath, 'Total_Oxide_Calculations');
-            app.default_oxides_path = fullfile(user_path, 'Total_Oxide_Calculations');
-
-            % Logic: Check if user folder exists. If NOT, copy from installation.
-            if ~exist(app.default_oxides_path, 'dir')
-                if exist(source_oxide, 'dir')
-                    try
-                        disp('Initialized Total_Oxide_Calculations folder in:');
-                        disp( app.default_oxides_path)
-                        [status, msg] = copyfile(source_oxide, app.default_oxides_path);
-
-                        if ~status
-                            disp(['Error copying Total_Oxide_Calculations folder: ' msg]);
-                            % Fallback to source (read-only) if copy fails
-                            app.default_oxides_path = source_oxide;
-                        end
-                    catch ME
-                        DisplayError(ME,'Error intitializing Total_Oxide_Calculations folder')
-                        app.default_oxides_path = source_oxide;
-                    end
-                end
-            else
-                disp('Total Oxide Calculations Directory:');
-                disp( app.default_oxides_path)
-            end
-            % -------------------------------------------------------------
-
 
             % -------------------------------------------------------------
             % MinPlotX's VisModule INITIALIZATION

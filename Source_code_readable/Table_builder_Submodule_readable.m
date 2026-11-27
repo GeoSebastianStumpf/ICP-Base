@@ -1,4 +1,4 @@
-% GENERATED from Table_builder_Submodule.mlapp on 2026-11-27 13:58 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
+% GENERATED from Table_builder_Submodule.mlapp on 2026-11-27 17:08 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
 classdef Table_builder_Submodule_readable < matlab.apps.AppBase
 
     % Properties that correspond to app components
@@ -6,8 +6,9 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
         TableBuilderUIFigure           matlab.ui.Figure
         TabGroup                       matlab.ui.container.TabGroup
         DataselectionTab               matlab.ui.container.Tab
+        SettingsButton                 matlab.ui.control.Button
         ExcludeCalibratorsCheckBox     matlab.ui.control.CheckBox
-        MajorsasoxideswtCheckBox       matlab.ui.control.CheckBox
+        ShowasoxideswtCheckBox         matlab.ui.control.CheckBox
         RemovemassesfromelementnameCheckBox  matlab.ui.control.CheckBox
         SimplePanel                    matlab.ui.container.Panel
         IfyouexportthetableorproceedtotheVisModulewithLabel  matlab.ui.control.Label
@@ -84,6 +85,8 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
         StitchN2
         StitchOffset
         StitchConfig
+
+        oxides_shown   % elements the table shows as oxide wt%, chosen when "Majors as oxides" is ticked
     end
 
 
@@ -1286,31 +1289,13 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
 
         function Base_Table = convert_majors_to_oxides_base_table(app, Base_Table)
 
-            try
-                oxide_file = dir(fullfile(app.sourceapp.default_oxides_path, 'Oxides.csv'));
-                filePath   = fullfile(app.sourceapp.default_oxides_path, oxide_file.name);
-                opts       = detectImportOptions(filePath);
-                raw        = readtable(filePath, opts);
-            catch ME
-                DisplayError(ME, 'Error reading oxides from Oxides.csv. Close it if it is open in another program. Make sure the Total Oxide folder was not moved or renamed.');
-                message = {'Error reading oxides from Oxides.csv. Did you rename or move the folder? Close the Oxides.csv if it is open in another program.'};
-                uialert(app.TableBuilderUIFigure, message, ' Error');
-                return;
-            end
-
-            element_names_col      = raw(:, 1);
-            oxide_names_col        = raw(:, 2);
-            conversion_factors_col = raw(:, 3);
-            considered_major_col   = raw(:, 5);
-
-            conversion_factor_values = double(conversion_factors_col.Variables);
-            oxide_names              = string(oxide_names_col.Variables);
-            element_names            = string(element_names_col.Variables);
-            considered_major         = string(considered_major_col.Variables);
-
-            uialert(app.TableBuilderUIFigure, ...
-                sprintf('Oxide conversion uses the current Oxides.csv configuration from:\n\n%s\n\nThis may differ from the settings used when individual sessions were originally quantified.', app.sourceapp.default_oxides_path), ...
-                'Using Current Oxide Configuration', 'Icon', 'info');
+            % built-in oxide list, shown as oxide are the elements chosen in the Table Builder
+            oxides                   = default_oxides();
+            conversion_factor_values = oxides.conversion_factor_values;
+            oxide_names              = oxides.oxide_names;
+            element_names            = oxides.element_names;
+            considered_major         = repmat("No", numel(element_names), 1);
+            considered_major(ismember(element_names, app.oxides_shown)) = "Yes";
 
             var_names     = Base_Table.Properties.VariableNames;
             new_var_names = var_names;
@@ -2328,6 +2313,8 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
 
             update_project_session_tree(app)
 
+                        oxides = default_oxides();
+            app.oxides_shown = oxides.element_names(oxides.considered_major == "Yes");
 
         end
 
@@ -2342,7 +2329,7 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
                 Base_Table = build_assigned_table_from_base(app);
 
 
-                if app.MajorsasoxideswtCheckBox.Value
+                if app.ShowasoxideswtCheckBox.Value
                     Base_Table = convert_majors_to_oxides_base_table(app, Base_Table);
                 end
 
@@ -2389,7 +2376,7 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
             try
                 Base_Table = build_assigned_table_from_base(app);
 
-                if app.MajorsasoxideswtCheckBox.Value
+                if app.ShowasoxideswtCheckBox.Value
                     Base_Table = convert_majors_to_oxides_base_table(app, Base_Table);
                 end
 
@@ -2479,7 +2466,7 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
                 Base_Table = build_assigned_table_from_base(app);
 
 
-                if app.MajorsasoxideswtCheckBox.Value
+                if app.ShowasoxideswtCheckBox.Value
                     Base_Table = convert_majors_to_oxides_base_table(app, Base_Table);
                 end
 
@@ -2526,23 +2513,6 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
                 uialert(app.TableBuilderUIFigure,message,"Warning", ...
                     "Icon","warning");
             end
-
-        end
-
-        % Value changed function: MajorsasoxideswtCheckBox
-        function MajorsasoxideswtCheckBoxValueChanged(app, event)
-            value = app.MajorsasoxideswtCheckBox.Value;
-
-            if value == 1
-                message = "Oxide conversion factors are taken from the current Oxides.csv configuration (the default Total Oxide Calculations folder), not from the settings used when each individual session was originally quantified. If a session used a different Oxides.csv (e.g. different conversion factors or major-element settings), its oxide values may be computed with different factors than what was used during quantification.";
-                uialert(app.TableBuilderUIFigure, message, "Warning", "Icon", "warning");
-            end
-
-        end
-
-        % Callback function
-        function devButtonPushed(app, event)
-
 
         end
 
@@ -2738,7 +2708,7 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
                 'Message', 'Building stitched table...', 'Cancelable', 'off', 'Indeterminate', 'on');
             try
                 Base_Table = build_assigned_table_from_base(app);
-                if app.MajorsasoxideswtCheckBox.Value
+                if app.ShowasoxideswtCheckBox.Value
                     Base_Table = convert_majors_to_oxides_base_table(app, Base_Table);
                 end
                 if app.ExcludeCalibratorsCheckBox.Value
@@ -2870,6 +2840,56 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
                 uialert(app.TableBuilderUIFigure, ME.message, 'Import Error');
             end
         end
+
+        % Button pushed function: SettingsButton
+        function SettingsButtonPushed(app, event)
+
+            oxides = default_oxides();
+            default_data = table(oxides.element_names, oxides.oxide_names, oxides.conversion_factor_values, ...
+                oxides.considered_major == "Yes", ...
+                'VariableNames', {'Element', 'Oxide', 'Factor', 'Show as oxide (wt%)'});
+            current_data = default_data;
+            current_data.("Show as oxide (wt%)") = ismember(oxides.element_names, app.oxides_shown);
+
+            fig  = uifigure('Name', 'Majors as oxides (wt%)', 'Position', [300 120 440 620]);
+            grid = uigridlayout(fig, [2 4]);
+            grid.RowHeight   = {'1x', 30};
+            grid.ColumnWidth = {130, '1x', 90, 90};
+
+            uit = uitable(grid, 'Data', current_data);
+            uit.Layout.Row     = 1;
+            uit.Layout.Column  = [1 4];
+            uit.ColumnEditable = [false false false true];
+            addStyle(uit, uistyle('HorizontalAlignment', 'center'))
+
+            reset_button = uibutton(grid, 'Text', 'Reset to defaults');
+            reset_button.Layout.Row    = 2;
+            reset_button.Layout.Column = 1;
+
+            cancel_button = uibutton(grid, 'Text', 'Cancel');
+            cancel_button.Layout.Row    = 2;
+            cancel_button.Layout.Column = 3;
+
+            apply_button = uibutton(grid, 'Text', 'Apply');
+            apply_button.Layout.Row    = 2;
+            apply_button.Layout.Column = 4;
+
+            % Reset only changes the table, Cancel and Apply close the window
+            reset_button.ButtonPushedFcn  = @(~, ~) set(uit, 'Data', default_data);
+            cancel_button.ButtonPushedFcn = @(~, ~) set(fig, 'UserData', "close");
+            apply_button.ButtonPushedFcn  = @(~, ~) set(fig, 'UserData', "apply");
+            fig.CloseRequestFcn           = @(~, ~) set(fig, 'UserData', "close");
+
+            fig.UserData = "";
+            waitfor(fig, 'UserData')
+            if ~isvalid(fig)
+                return
+            end
+            if fig.UserData == "apply"
+                app.oxides_shown = uit.Data.Element(uit.Data.("Show as oxide (wt%)"));
+            end
+            delete(fig)
+        end
     end
 
     % Component initialization
@@ -2951,17 +2971,23 @@ classdef Table_builder_Submodule_readable < matlab.apps.AppBase
             app.RemovemassesfromelementnameCheckBox.Position = [36 51 220 29];
             app.RemovemassesfromelementnameCheckBox.Value = true;
 
-            % Create MajorsasoxideswtCheckBox
-            app.MajorsasoxideswtCheckBox = uicheckbox(app.DataselectionTab);
-            app.MajorsasoxideswtCheckBox.ValueChangedFcn = createCallbackFcn(app, @MajorsasoxideswtCheckBoxValueChanged, true);
-            app.MajorsasoxideswtCheckBox.Text = 'Majors as oxides (wt%)';
-            app.MajorsasoxideswtCheckBox.Position = [36 32 220 20];
+            % Create ShowasoxideswtCheckBox
+            app.ShowasoxideswtCheckBox = uicheckbox(app.DataselectionTab);
+            app.ShowasoxideswtCheckBox.Text = 'Show as oxides (wt%)';
+            app.ShowasoxideswtCheckBox.Position = [36 30 150 22];
 
             % Create ExcludeCalibratorsCheckBox
             app.ExcludeCalibratorsCheckBox = uicheckbox(app.DataselectionTab);
             app.ExcludeCalibratorsCheckBox.Text = 'Exclude Calibrators';
             app.ExcludeCalibratorsCheckBox.Position = [36 6 220 22];
             app.ExcludeCalibratorsCheckBox.Value = true;
+
+            % Create SettingsButton
+            app.SettingsButton = uibutton(app.DataselectionTab, 'push');
+            app.SettingsButton.ButtonPushedFcn = createCallbackFcn(app, @SettingsButtonPushed, true);
+            app.SettingsButton.FontSize = 9;
+            app.SettingsButton.Position = [183 30 49 22];
+            app.SettingsButton.Text = 'Settings';
 
             % Create LinescanstitchingoptionalTab
             app.LinescanstitchingoptionalTab = uitab(app.TabGroup);

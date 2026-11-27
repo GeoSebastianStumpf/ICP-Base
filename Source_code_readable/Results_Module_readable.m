@@ -1,4 +1,4 @@
-% GENERATED from Results_Module.mlapp on 2026-11-27 13:58 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
+% GENERATED from Results_Module.mlapp on 2026-11-27 17:08 by export_mlapp_to_m. This file is for reading purposes, any real changes need to be applied to the .mlapp files and exported again.
 classdef Results_Module_readable < matlab.apps.AppBase
 
     % Properties that correspond to app components
@@ -4339,7 +4339,7 @@ end
             app.Label = uilabel(app.AnalyteCalibratorAssignmentTab);
             app.Label.WordWrap = 'on';
             app.Label.Position = [597 221 361 252];
-            app.Label.Text = {'Be aware that the quantified results are not isotope-resolved! For example, ‘Pb206’ indicates that Pb was measured on mass 206 a.m.u., not that a specific amount of the isotope ²⁰⁶Pb (in e.g., µg/g) is present in the sample.'; ''; 'You can remove the masses from the element name in the "Output Table Preview" Tab. If multiple masses were measured, this feature will use the preferred isotopes defined in the Oxides.csv file found in Documents/ICP-Base. '; ''; 'To change the preferred isotopes, edit (but don''t rename) this .csv file and rerun the quantification. You can check which preferred isotopes are used in the Settings Menu in the Quantifcation Module.'; ''; 'This .csv file also defines which elements are treated as majors although this is purely cosmetic and does not influence the quantification.'};
+            app.Label.Text = {'Be aware that the quantified results are not isotope-resolved! For example, ‘Pb206’ indicates that Pb was measured on mass 206 a.m.u., not that a specific amount of the isotope ²⁰⁶Pb (in e.g., µg/g) is present in the sample.'; ''; 'If multiple masses were measured, this feature uses the preferred isotope of each element. To change the preferred isotopes, open Settings → Total Oxide Settings in the Quantification Module and rerun the quantification.'; ''; 'There you also choose which elements count in the Total Oxides, and which are shown as oxides in the Results Module. The latter is purely cosmetic and does not influence the quantification.'};
 
             % Create Label_2
             app.Label_2 = uilabel(app.AnalyteCalibratorAssignmentTab);
